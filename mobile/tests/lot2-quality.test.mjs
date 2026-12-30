@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { dark, light } from '../src/ui/palette.ts';
 import { formatDistance, isRtl, rtlTextStyle, translate } from '../src/services/language.ts';
@@ -45,7 +46,7 @@ function listTsxFiles(dir) {
   return results;
 }
 
-const mobileRoot = new URL('..', import.meta.url).pathname;
+const mobileRoot = fileURLToPath(new URL('..', import.meta.url));
 
 test('WCAG AA contrast (>= 4.5:1) holds for light and dark palettes', () => {
   const pairs = [
