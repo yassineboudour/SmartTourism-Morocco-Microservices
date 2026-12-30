@@ -1,0 +1,41 @@
+export const light = {
+  isDark: false,
+  canvas: '#F6F2E9',
+  white: '#FFFCF6',
+  ink: '#182923',
+  muted: '#52655D',
+  green: '#193D30',
+  pale: '#E5EEE5',
+  copper: '#9B4C32',
+  gold: '#F4CA91',
+  line: '#817B70',
+  danger: '#963D31',
+  warningBg: '#F7EBDD',
+  heroScrim: '#142E26D9',
+  heroTitle: '#FFFCF6',
+  heroCopy: '#F3E6CF',
+  brandMarkIcon: '#F4CA91',
+  userPin: '#2465A5',
+} as const;
+
+export const dark = {
+  isDark: true,
+  canvas: '#101915',
+  white: '#182923',
+  ink: '#F6F2E9',
+  muted: '#B9C9BF',
+  green: '#A8E5C4',
+  pale: '#263D33',
+  copper: '#FFB496',
+  gold: '#F4CA91',
+  line: '#83968B',
+  danger: '#FFAE9B',
+  warningBg: '#35241D',
+  heroScrim: '#142E26D9',
+  heroTitle: '#FFFCF6',
+  heroCopy: '#F3E6CF',
+  brandMarkIcon: '#182923',
+  userPin: '#6CB2F7',
+} as const;
+
+export type Palette = { isDark: boolean } & Record<Exclude<keyof typeof light, 'isDark'>, string>;

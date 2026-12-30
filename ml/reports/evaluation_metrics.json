@@ -1,0 +1,99 @@
+{
+  "model_type": "deterministic_heuristic_ranker",
+  "seed": 42,
+  "top_k": 10,
+  "radius_km": 100.0,
+  "scenario_count": 10,
+  "catalog_size": 2952,
+  "eligible_catalog_size": 2811,
+  "excluded_territory_count": 141,
+  "input_sha256": {
+    "ml/data/processed/places_ml.csv": "1a2bcdf48e66bac3ce6287624dae36597d9456440e46537866a811ffa968e20c",
+    "rag/data/processed/national_tourism_corpus_documentary.json": "d173906c661f972e5d5cec92458ed6104fb7eb76228abb2d5d4ba37bb093b3e2",
+    "data/processed/morocco_commune_assignments.csv": "4ae695c66e2317ea39bdd9d6bc5b7cf9fc31a2f9e37a242096a0f4df206885ac"
+  },
+  "overlap_with_weighted_hybrid_jaccard": {
+    "category_only": 0.048120300751879695,
+    "category_geographic": 0.8575757575757577,
+    "weighted_hybrid": 1.0,
+    "hybrid_diversified": 0.8939393939393939,
+    "cold_start": 0.1020639834881321
+  },
+  "metrics": [
+    {
+      "method": "category_only",
+      "mean_distance_km": 303.72918782765055,
+      "median_distance_km": 286.3464125010179,
+      "constraint_compliance": 1.0,
+      "category_alignment": 1.0,
+      "category_coverage": 1.7,
+      "intra_list_category_diversity": 0.26399999999999996,
+      "excluded_territory_rate": 0.0,
+      "duplicate_pair_rate": 0.0022222222222222222,
+      "documentary_coverage": 0.0,
+      "runtime_ms": 0.8842876879498363,
+      "mean_result_count": 10.0,
+      "catalog_coverage": 0.024902170046246886
+    },
+    {
+      "method": "category_geographic",
+      "mean_distance_km": 27.055716717488984,
+      "median_distance_km": 24.462017346725666,
+      "constraint_compliance": 1.0,
+      "category_alignment": 1.0,
+      "category_coverage": 2.0,
+      "intra_list_category_diversity": 0.366,
+      "excluded_territory_rate": 0.0,
+      "duplicate_pair_rate": 0.0,
+      "documentary_coverage": 0.54,
+      "runtime_ms": 2.8552499832585454,
+      "mean_result_count": 10.0,
+      "catalog_coverage": 0.03379580220562078
+    },
+    {
+      "method": "weighted_hybrid",
+      "mean_distance_km": 22.17854773408853,
+      "median_distance_km": 23.48390856612441,
+      "constraint_compliance": 1.0,
+      "category_alignment": 1.0,
+      "category_coverage": 2.0,
+      "intra_list_category_diversity": 0.36199999999999993,
+      "excluded_territory_rate": 0.0,
+      "duplicate_pair_rate": 0.0,
+      "documentary_coverage": 0.48,
+      "runtime_ms": 2.719154197257012,
+      "mean_result_count": 10.0,
+      "catalog_coverage": 0.03415154749199573
+    },
+    {
+      "method": "hybrid_diversified",
+      "mean_distance_km": 22.380526380368394,
+      "median_distance_km": 23.013086282235978,
+      "constraint_compliance": 1.0,
+      "category_alignment": 1.0,
+      "category_coverage": 2.0,
+      "intra_list_category_diversity": 0.41,
+      "excluded_territory_rate": 0.0,
+      "duplicate_pair_rate": 0.0,
+      "documentary_coverage": 0.48,
+      "runtime_ms": 2.7763082762248814,
+      "mean_result_count": 10.0,
+      "catalog_coverage": 0.03415154749199573
+    },
+    {
+      "method": "cold_start",
+      "mean_distance_km": 3.148201117426825,
+      "median_distance_km": 3.1273079370007286,
+      "constraint_compliance": 1.0,
+      "category_alignment": 0.18,
+      "category_coverage": 7.3,
+      "intra_list_category_diversity": 0.8320000000000001,
+      "excluded_territory_rate": 0.0,
+      "duplicate_pair_rate": 0.0,
+      "documentary_coverage": 0.55,
+      "runtime_ms": 2.7639498002827168,
+      "mean_result_count": 10.0,
+      "catalog_coverage": 0.03557452863749555
+    }
+  ]
+}

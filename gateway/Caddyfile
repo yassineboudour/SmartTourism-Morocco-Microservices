@@ -1,0 +1,64 @@
+# SmartTourism Morocco V2 — Development API Gateway (Caddy 2)
+# Single public entrypoint preserving /api/v1/* contract for the React Native app.
+:8000 {
+    request_body {
+        max_size 16KB
+    }
+
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        -Server
+    }
+
+    # auth-service
+    handle /api/v1/auth/* {
+        reverse_proxy auth-service:8001
+    }
+
+    # catalogue-service (places, official directories, aggregated health)
+    handle /api/v1/places* {
+        reverse_proxy catalogue-service:8002
+    }
+    handle /api/v1/travel* {
+        reverse_proxy catalogue-service:8002
+    }
+    handle /api/v1/health {
+        reverse_proxy catalogue-service:8002
+    }
+    handle /api/v1/live {
+        reverse_proxy catalogue-service:8002
+    }
+    handle /api/v1/ready {
+        reverse_proxy catalogue-service:8002
+    }
+
+    # planner-ml-service (recommendations, itinerary planner, history, feedback)
+    handle /api/v1/recommendations* {
+        reverse_proxy planner-ml-service:8003
+    }
+    handle /api/v1/planner* {
+        reverse_proxy planner-ml-service:8003
+    }
+    handle /api/v1/history* {
+        reverse_proxy planner-ml-service:8003
+    }
+    handle /api/v1/feedback* {
+        reverse_proxy planner-ml-service:8003
+    }
+
+    # ai-rag-service (assistant chat & conversation orchestration)
+    handle /api/v1/assistant* {
+        reverse_proxy ai-rag-service:8004 {
+            transport http {
+                read_timeout 120s
+                write_timeout 120s
+            }
+        }
+    }
+
+    handle {
+        respond `{"detail":"Not found"}` 404
+    }
+}

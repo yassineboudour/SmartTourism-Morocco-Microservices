@@ -1,0 +1,44 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+npm-debug.log*
+
+# Backups & sensitive data
+*.dump
+*.backup
+*.sql.gz
+database/backups/
+data/raw/government/annuaire-des-guides-*
+data/processed/government/annuaire-des-guides-*
+data/processed/government/guides_clean.csv
+*guides_clean*.csv
+*guides_nominatif*.csv
+
+# Local caches & OS
+.cache/
+.DS_Store
+*.log
+*.tmp
+.idea/
+.vscode/

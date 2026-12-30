@@ -1,0 +1,98 @@
+# SmartTourism Morocco V2 — Production HTTPS API Gateway (Caddy 2)
+# Set TOURISM_DOMAIN to your validated public hostname before deploying.
+{$TOURISM_DOMAIN} {
+    tls {
+        protocols tls1.2 tls1.3
+    }
+
+    encode zstd gzip
+
+    request_body {
+        max_size 16KB
+    }
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+        -Server
+    }
+
+    # Block internal endpoints, metrics and interactive docs from public internet.
+    @internal {
+        path /internal/* /metrics /api/v1/metrics* /docs /docs/* /redoc /redoc/* /openapi.json
+    }
+    respond @internal 404
+
+    handle /api/v1/auth/* {
+        reverse_proxy auth-service:8001 {
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+
+    handle /api/v1/places* {
+        reverse_proxy catalogue-service:8002 {
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+    handle /api/v1/travel* {
+        reverse_proxy catalogue-service:8002 {
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+    handle /api/v1/health {
+        reverse_proxy catalogue-service:8002
+    }
+    handle /api/v1/live {
+        reverse_proxy catalogue-service:8002
+    }
+    handle /api/v1/ready {
+        reverse_proxy catalogue-service:8002
+    }
+
+    handle /api/v1/recommendations* {
+        reverse_proxy planner-ml-service:8003 {
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+    handle /api/v1/planner* {
+        reverse_proxy planner-ml-service:8003 {
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+    handle /api/v1/history* {
+        reverse_proxy planner-ml-service:8003 {
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+    handle /api/v1/feedback* {
+        reverse_proxy planner-ml-service:8003 {
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+
+    handle /api/v1/assistant* {
+        reverse_proxy ai-rag-service:8004 {
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+            transport http {
+                read_timeout 120s
+                write_timeout 120s
+                dial_timeout 5s
+            }
+        }
+    }
+
+    handle {
+        respond `{"detail":"Not found"}` 404
+    }
+}

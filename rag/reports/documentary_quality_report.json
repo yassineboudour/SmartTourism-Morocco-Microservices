@@ -1,0 +1,1100 @@
+{
+  "eligible_moroccan_places": 2811,
+  "excluded_territory_places": 141,
+  "trusted_documented_places": 115,
+  "by_description_type": {
+    "encyclopedic": 155,
+    "generated_factual": 2617,
+    "osm_description": 33,
+    "documentary_synthesis": 6
+  },
+  "issue_counts": {
+    "generic_catalogue_template": 2617,
+    "poor_description": 61,
+    "suspect_osm_content": 12,
+    "non_target_language": 9
+  },
+  "remediation_queue_count": 97,
+  "remediation_queue": [
+    {
+      "place_id": 31,
+      "external_id": "node/6331506985",
+      "name": "Jardin de l'Agdal",
+      "category": "Attraction touristique",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 48,
+      "external_id": "way/42839736",
+      "name": "Musée Dar Si Saïd متحف دار السي سعيد",
+      "category": "Musée",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description",
+        "suspect_osm_content"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 59,
+      "external_id": "way/435129470",
+      "name": "Koutoubia Gardens",
+      "category": "Jardin",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 72,
+      "external_id": "relation/15662474",
+      "name": "Tombeaux Saadiens ضريح السعديين",
+      "category": "Musée",
+      "description_type": "encyclopedic",
+      "issues": [
+        "non_target_language"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 463,
+      "external_id": "node/439366796",
+      "name": "Kasbah de Aït Ben Haddou",
+      "category": "Château / fortification",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 484,
+      "external_id": "node/621580704",
+      "name": "Ouzoud Falls",
+      "category": "Point de vue",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 489,
+      "external_id": "node/622292210",
+      "name": "Medrasa Bou Inania",
+      "category": "Musée",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 504,
+      "external_id": "node/896424882",
+      "name": "Bab Chellah",
+      "category": "Porte historique",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 580,
+      "external_id": "node/1653197315",
+      "name": "Bab Chellah",
+      "category": "Porte historique",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 611,
+      "external_id": "node/1877436811",
+      "name": "Vue Des Cascades D'Ouzoud منظر شلالات أوزود",
+      "category": "Point de vue",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 931,
+      "external_id": "node/3914807936",
+      "name": "Toubkal Sommet ouest",
+      "category": "Montagne",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 1243,
+      "external_id": "node/5499565922",
+      "name": "Étang del Agdal",
+      "category": "Attraction touristique",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 1375,
+      "external_id": "node/6357931387",
+      "name": "Vue sur Volubilis",
+      "category": "Point de vue",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 1601,
+      "external_id": "node/8913961978",
+      "name": "House of Disciplinae, Volubilis",
+      "category": "Site archéologique",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 1818,
+      "external_id": "node/11160196854",
+      "name": "Le portail de Moulay Ismaïl",
+      "category": "Attraction touristique",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 2041,
+      "external_id": "node/11917454570",
+      "name": "Ait Ben Hmad Igherm",
+      "category": "Attraction touristique",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 2063,
+      "external_id": "node/12328946044",
+      "name": "Promenade Maritime de la Mosquée Hassan II",
+      "category": "Parc",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 2187,
+      "external_id": "node/13189406204",
+      "name": "Gedenkstein an den Besuch von Hassan II. im Verkehrskreisel des Grenz-Dorfes Tah.",
+      "category": "Monument historique",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 2237,
+      "external_id": "node/13542841499",
+      "name": "Kasbah Jacques Majorelle Anmiter",
+      "category": "Attraction touristique",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 2362,
+      "external_id": "way/95233191",
+      "name": "Jardin Agdal",
+      "category": "Jardin",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 2493,
+      "external_id": "way/250210746",
+      "name": "Place Moulay Ismail",
+      "category": "Parc",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 2703,
+      "external_id": "way/383046157",
+      "name": "Ecomusée du Parc national de Toubkal",
+      "category": "Musée",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 2882,
+      "external_id": "way/533766307",
+      "name": "Parc Municipal de l'Arrondissement Agdal",
+      "category": "Parc",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 3006,
+      "external_id": "way/694973302",
+      "name": "Medrasa Bou Inania",
+      "category": "Musée",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 3042,
+      "external_id": "way/796977376",
+      "name": "Park Moulay ismail",
+      "category": "Parc",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 3175,
+      "external_id": "way/1239467839",
+      "name": "Parc Hassan II",
+      "category": "Jardin",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 3209,
+      "external_id": "way/1278125045",
+      "name": "parc hassan II",
+      "category": "Parc",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 3309,
+      "external_id": "way/1491842180",
+      "name": "Bab Mansour",
+      "category": "Porte historique",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 3372,
+      "external_id": "way/1557576004",
+      "name": "Grande porte des Oudayas",
+      "category": "Porte historique",
+      "description_type": "generated_factual",
+      "issues": [
+        "generic_catalogue_template"
+      ],
+      "priority": 0
+    },
+    {
+      "place_id": 477,
+      "external_id": "node/580093055",
+      "name": "Gourza",
+      "category": "Montagne",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description",
+        "suspect_osm_content"
+      ],
+      "priority": 1
+    },
+    {
+      "place_id": 1072,
+      "external_id": "node/4802194310",
+      "name": "Tanneries view",
+      "category": "Point de vue",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description",
+        "suspect_osm_content"
+      ],
+      "priority": 1
+    },
+    {
+      "place_id": 1189,
+      "external_id": "node/5203746149",
+      "name": "Plage Salmonette",
+      "category": "Plage",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description",
+        "suspect_osm_content"
+      ],
+      "priority": 1
+    },
+    {
+      "place_id": 1190,
+      "external_id": "node/5203747759",
+      "name": "Cala Cazón",
+      "category": "Plage",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description",
+        "suspect_osm_content"
+      ],
+      "priority": 1
+    },
+    {
+      "place_id": 1192,
+      "external_id": "node/5203748724",
+      "name": "Cala Bonita",
+      "category": "Plage",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description",
+        "suspect_osm_content"
+      ],
+      "priority": 1
+    },
+    {
+      "place_id": 1611,
+      "external_id": "node/9066770310",
+      "name": "Quad Marrakech Lmghazli",
+      "category": "Parc",
+      "description_type": "osm_description",
+      "issues": [
+        "suspect_osm_content"
+      ],
+      "priority": 1
+    },
+    {
+      "place_id": 1613,
+      "external_id": "node/9105812309",
+      "name": "Dome d'Ifni",
+      "category": "Montagne",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description",
+        "suspect_osm_content"
+      ],
+      "priority": 1
+    },
+    {
+      "place_id": 1708,
+      "external_id": "node/10119174043",
+      "name": "Kasbat souss",
+      "category": "Attraction touristique",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description",
+        "suspect_osm_content"
+      ],
+      "priority": 1
+    },
+    {
+      "place_id": 1789,
+      "external_id": "node/10920556485",
+      "name": "حفرة لخبي",
+      "category": "Montagne",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description",
+        "suspect_osm_content"
+      ],
+      "priority": 1
+    },
+    {
+      "place_id": 2737,
+      "external_id": "way/413153660",
+      "name": "Espace Sportif Doukkarat الفضاء الرياضي الدكارات",
+      "category": "Parc",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description",
+        "suspect_osm_content"
+      ],
+      "priority": 1
+    },
+    {
+      "place_id": 2760,
+      "external_id": "way/438177372",
+      "name": "Fontaine El Fath",
+      "category": "Parc",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description",
+        "suspect_osm_content"
+      ],
+      "priority": 1
+    },
+    {
+      "place_id": 10,
+      "external_id": "node/4595267208",
+      "name": "Dar Bellarj دار بلارج",
+      "category": "Musée",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 514,
+      "external_id": "node/1083614623",
+      "name": "Agadir Id Aissa",
+      "category": "Château / fortification",
+      "description_type": "encyclopedic",
+      "issues": [
+        "non_target_language"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 515,
+      "external_id": "node/1083627155",
+      "name": "Amtoudi, Agadir Aguellouy",
+      "category": "Château / fortification",
+      "description_type": "encyclopedic",
+      "issues": [
+        "non_target_language"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 700,
+      "external_id": "node/2234958349",
+      "name": "Capitole",
+      "category": "Site archéologique",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 748,
+      "external_id": "node/2370763786",
+      "name": "Aksoual",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 813,
+      "external_id": "node/2674368431",
+      "name": "Tighoufar",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 814,
+      "external_id": "node/2674368631",
+      "name": "Oukftant",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 888,
+      "external_id": "node/3168263869",
+      "name": "Azrou Hammar ⴰⵥⵔⵡ ⴻⵏ ⵀⴻⵎⵎⴰⵔ أزرو همار",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 919,
+      "external_id": "node/3810500065",
+      "name": "Galb Gruna قلب غرونا",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 921,
+      "external_id": "node/3811938818",
+      "name": "إيبلان",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 922,
+      "external_id": "node/3812023896",
+      "name": "قلب أدمار",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 923,
+      "external_id": "node/3812023897",
+      "name": "كلب المشا",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 924,
+      "external_id": "node/3812023898",
+      "name": "ليواد",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 925,
+      "external_id": "node/3812023902",
+      "name": "سل أوريش",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 926,
+      "external_id": "node/3812026524",
+      "name": "شوف لاسراق",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1035,
+      "external_id": "node/4730948579",
+      "name": "Cathedrale d'Imsfrane (Amsafrane)",
+      "category": "Montagne",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1066,
+      "external_id": "node/4797317927",
+      "name": "Amalou n'Tdakkit",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1084,
+      "external_id": "node/4862538794",
+      "name": "Aguer n'Ichandane",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1087,
+      "external_id": "node/4862653125",
+      "name": "Isk n'Tafrout",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1095,
+      "external_id": "node/4921042393",
+      "name": "Afrou n'Imallalt",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1098,
+      "external_id": "node/4922880856",
+      "name": "Goujgane",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1175,
+      "external_id": "node/5075454035",
+      "name": "Anfwi",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1176,
+      "external_id": "node/5087282440",
+      "name": "Ighichri",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1227,
+      "external_id": "node/5408157938",
+      "name": "Metchoug",
+      "category": "Montagne",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1315,
+      "external_id": "node/6030194218",
+      "name": "جبل أماكور",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1372,
+      "external_id": "node/6349333834",
+      "name": "Fish Pools",
+      "category": "Point de vue",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1392,
+      "external_id": "node/6399795241",
+      "name": "Saf El Gharbaoui",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "non_target_language"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1414,
+      "external_id": "node/6560230552",
+      "name": "Sala de Exposiciones Instituto Cervantes",
+      "category": "Galerie d'art",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1476,
+      "external_id": "node/7255499286",
+      "name": "العودة تفاريتي",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1495,
+      "external_id": "node/7706050019",
+      "name": "جبل كاشط",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1502,
+      "external_id": "node/7734441903",
+      "name": "Guelb et Tâouorṭa غألب تورت",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1503,
+      "external_id": "node/7734441925",
+      "name": "Igasran",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1509,
+      "external_id": "node/7734442151",
+      "name": "Bous Rous بوس روس",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1512,
+      "external_id": "node/7734442334",
+      "name": "Motlani موتلن",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 1696,
+      "external_id": "node/10025848174",
+      "name": "Kitesensation Essaouira",
+      "category": "Attraction touristique",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2039,
+      "external_id": "node/11897623750",
+      "name": "Sijilmasa",
+      "category": "Site archéologique",
+      "description_type": "encyclopedic",
+      "issues": [
+        "non_target_language"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2059,
+      "external_id": "node/12194398813",
+      "name": "Masmouda",
+      "category": "Montagne",
+      "description_type": "encyclopedic",
+      "issues": [
+        "non_target_language"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2128,
+      "external_id": "node/12505567547",
+      "name": "Effondrements",
+      "category": "Attraction touristique",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2161,
+      "external_id": "node/12844672795",
+      "name": "Place des Nations Unies ساحة الأمم المتحدة",
+      "category": "Attraction touristique",
+      "description_type": "encyclopedic",
+      "issues": [
+        "non_target_language"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2217,
+      "external_id": "node/13353409998",
+      "name": "El Zafrín",
+      "category": "Site archéologique",
+      "description_type": "encyclopedic",
+      "issues": [
+        "non_target_language"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2332,
+      "external_id": "way/35032391",
+      "name": "حديقة نزهة حسان",
+      "category": "Parc",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2348,
+      "external_id": "way/43873752",
+      "name": "Lac Iriki ⴰⴳⵍⵎⴰⵎ ⵉⵕⵉⵇⵉ بحيرة إيريكي",
+      "category": "Attraction touristique",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2414,
+      "external_id": "way/173937670",
+      "name": "Jardin Talborjt",
+      "category": "Parc",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2525,
+      "external_id": "way/280437999",
+      "name": "Bab Soufara",
+      "category": "Attraction touristique",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2529,
+      "external_id": "way/284022562",
+      "name": "Kasbah Aït Ougram",
+      "category": "Musée",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2537,
+      "external_id": "way/289139568",
+      "name": "Plage Tanane",
+      "category": "Plage",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2813,
+      "external_id": "way/477696063",
+      "name": "Jardin des Hopitaux",
+      "category": "Parc",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2814,
+      "external_id": "way/477696481",
+      "name": "Jardin Mohamed Abdou حديقة محمد عبده",
+      "category": "Parc",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2832,
+      "external_id": "way/483544037",
+      "name": "ANIMA",
+      "category": "Jardin",
+      "description_type": "encyclopedic",
+      "issues": [
+        "non_target_language"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2888,
+      "external_id": "way/544994611",
+      "name": "Jardins des Hopitaux",
+      "category": "Parc",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 2945,
+      "external_id": "way/586647221",
+      "name": "Anfa Park منتزه أنفا",
+      "category": "Parc",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 3078,
+      "external_id": "way/1076875130",
+      "name": "Palais Royal de Skhirat",
+      "category": "Château / fortification",
+      "description_type": "osm_description",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 3211,
+      "external_id": "way/1278419683",
+      "name": "Bab El Had باب الحد",
+      "category": "Porte historique",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 3227,
+      "external_id": "way/1308072043",
+      "name": "Parc du Vélodrome حديقة الڤيلودروم",
+      "category": "Parc",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 3272,
+      "external_id": "way/1447124273",
+      "name": "Bab Hmar",
+      "category": "Porte historique",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 3357,
+      "external_id": "way/1503473325",
+      "name": "Bab Lamrissa",
+      "category": "Porte historique",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    },
+    {
+      "place_id": 3371,
+      "external_id": "way/1557576001",
+      "name": "Jardin Andalou",
+      "category": "Jardin",
+      "description_type": "encyclopedic",
+      "issues": [
+        "poor_description"
+      ],
+      "priority": 2
+    }
+  ],
+  "osm_date": "2026-12-03T19:43:01.453586+00:00",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright"
+}

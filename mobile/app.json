@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "SmartTourism Morocco",
+    "slug": "smarttourism-morocco",
+    "version": "0.18.0",
+    "scheme": "smarttourism-morocco",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/app-icon.png",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      ["expo-splash-screen", { "image": "./assets/app-icon.png", "imageWidth": 220, "resizeMode": "contain", "backgroundColor": "#193D30" }],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Votre position permet de trouver les lieux touristiques autour de vous."
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ma.smarttourism.morocco"
+    },
+    "android": {
+      "package": "ma.smarttourism.morocco",
+      "adaptiveIcon": { "foregroundImage": "./assets/app-icon.png", "backgroundColor": "#193D30" }
+    }
+  }
+}

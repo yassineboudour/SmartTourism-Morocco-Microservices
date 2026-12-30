@@ -1,0 +1,604 @@
+indicator,dimension_value,year,value,is_aggregate,source_file
+overnight_stays,Agadir-Taghazout,2012,4558091,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Marrakech,2012,5821191,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Casablanca,2012,1565755,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Tanger-Assilah,2012,886587,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Rabat,2012,602709,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Fès,2012,643776,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Essaouira-Mogador,2012,399449,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Oujda-Saidia,2012,463404,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Al Haouz,2012,94463,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,El Jadida-Mazagan,2012,309703,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Ouarzazate,2012,300869,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Meknès,2012,200878,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Agadir-Taghazout,2013,5072974,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Marrakech,2013,6425896,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Casablanca,2013,1745824,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Tanger-Assilah,2013,943934,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Rabat,2013,621367,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Fès,2013,769635,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Essaouira-Mogador,2013,473376,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Oujda-Saidia,2013,456099,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Al Haouz,2013,86937,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,El Jadida-Mazagan,2013,360752,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Ouarzazate,2013,311646,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Meknès,2013,216746,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Agadir-Taghazout,2014,5137811,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Marrakech,2014,6546300,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Casablanca,2014,1734166,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Tanger-Assilah,2014,953991,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Rabat,2014,639535,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Fès,2014,832367,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Essaouira-Mogador,2014,487617,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Oujda-Saidia,2014,344105,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Al Haouz,2014,181199,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,El Jadida-Mazagan,2014,374701,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Ouarzazate,2014,381217,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Meknès,2014,219062,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Agadir-Taghazout,2015,4711215,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Marrakech,2015,5991167,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Casablanca,2015,1663124,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Tanger-Assilah,2015,937607,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Rabat,2015,627437,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Fès,2015,724665,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Essaouira-Mogador,2015,419958,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Oujda-Saidia,2015,405401,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Al Haouz,2015,269228,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,El Jadida-Mazagan,2015,378213,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Ouarzazate,2015,275268,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Meknès,2015,209534,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Agadir-Taghazout,2016,4902520,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Marrakech,2016,6121224,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Casablanca,2016,1806466,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Tanger-Assilah,2016,996075,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Rabat,2016,629910,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Fès,2016,682008,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Essaouira-Mogador,2016,413686,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Oujda-Saidia,2016,440102,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Al Haouz,2016,518800,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,El Jadida-Mazagan,2016,349166,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Ouarzazate,2016,261633,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Meknès,2016,199457,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Agadir-Taghazout,2017,5452994,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Marrakech,2017,7111152,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Casablanca,2017,1985841,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Tanger-Assilah,2017,1241293,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Rabat,2017,714900,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Fès,2017,945102,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Essaouira-Mogador,2017,461657,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Oujda-Saidia,2017,503141,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Al Haouz,2017,625744,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,El Jadida-Mazagan,2017,350324,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Ouarzazate,2017,360967,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Meknès,2017,227197,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Agadir-Taghazout,2018,5898754,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Marrakech,2018,7873933,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Casablanca,2018,2052138,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Tanger-Assilah,2018,1352583,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Rabat,2018,778865,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Fès,2018,1096721,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Essaouira-Mogador,2018,511161,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Oujda-Saidia,2018,572931,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Al Haouz,2018,657852,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,El Jadida-Mazagan,2018,352185,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Ouarzazate,2018,388233,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Meknès,2018,243856,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Agadir-Taghazout,2019,6048411,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Marrakech,2019,8342980,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Casablanca,2019,2155528,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Tanger-Assilah,2019,1451707,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Rabat,2019,785490,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Fès,2019,1117579,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Essaouira-Mogador,2019,556904,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Oujda-Saidia,2019,628424,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Al Haouz,2019,702204,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,El Jadida-Mazagan,2019,350994,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Ouarzazate,2019,380000,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Meknès,2019,252715,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Agadir-Taghazout,2020,1861507,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Marrakech,2020,1791932,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Casablanca,2020,621974,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Tanger-Assilah,2020,414361,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Rabat,2020,336567,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Fès,2020,253856,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Essaouira-Mogador,2020,176625,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Oujda-Saidia,2020,163829,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Al Haouz,2020,112996,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,El Jadida-Mazagan,2020,97603,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Ouarzazate,2020,71629,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+overnight_stays,Meknès,2020,82908,False,evolution-nuitees-realisees-etablissements-hebergement-touristique-par-destination.xlsx
+hotel_capacity_category,Hôtel 1*,2012,13160,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 2*,2012,14382,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 3*,2012,28884,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 4*,2012,41595,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 5*,2012,28273,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Luxe,2012,4654,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Résidences Hôtelières,2012,14216,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Clubs Hôtels,2012,18970,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Maisons d'Hôtes,2012,20243,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Autres*,2012,15371,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 1*,2013,14908,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 2*,2013,14922,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 3*,2013,29312,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 4*,2013,43249,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 5*,2013,28684,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Luxe,2013,4832,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Résidences Hôtelières,2013,15188,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Clubs Hôtels,2013,19692,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Maisons d'Hôtes,2013,22185,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Autres*,2013,19443,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 1*,2014,15447,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 2*,2014,15247,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 3*,2014,30391,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 4*,2014,44311,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 5*,2014,28610,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Luxe,2014,4832,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Résidences Hôtelières,2014,17921,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Clubs Hôtels,2014,19692,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Maisons d'Hôtes,2014,23625,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Autres*,2014,22974,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 1*,2015,15793,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 2*,2015,16456,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 3*,2015,30575,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 4*,2015,45733,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 5*,2015,30554,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Luxe,2015,5354,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Résidences Hôtelières,2015,19492,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Clubs Hôtels,2015,19647,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Maisons d'Hôtes,2015,26740,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Autres*,2015,24054,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 1*,2016,16101,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 2*,2016,16811,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 3*,2016,31578,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 4*,2016,47952,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 5*,2016,32677,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Luxe,2016,5784,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Résidences Hôtelières,2016,21413,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Clubs Hôtels,2016,20013,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Maisons d'Hôtes,2016,28101,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Autres*,2016,25146,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 1*,2017,16403,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 2*,2017,16998,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 3*,2017,32288,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 4*,2017,49287,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 5*,2017,34235,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Luxe,2017,6052,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Résidences Hôtelières,2017,22535,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Clubs Hôtels,2017,20675,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Maisons d'Hôtes,2017,29721,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Autres*,2017,26294,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 1*,2018,16624,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 2*,2018,17350,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 3*,2018,33239,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 4*,2018,50181,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 5*,2018,34909,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Luxe,2018,6052,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Résidences Hôtelières,2018,24085,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Clubs Hôtels,2018,20930,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Maisons d'Hôtes,2018,30813,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Autres*,2018,27727,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 1*,2019,16713,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 2*,2019,17721,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 3*,2019,34167,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 4*,2019,51031,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 5*,2019,36937,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Luxe,2019,6363,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Résidences Hôtelières,2019,24873,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Clubs Hôtels,2019,20930,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Maisons d'Hôtes,2019,31818,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Autres*,2019,28887,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 1*,2020,16921,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 2*,2020,18088,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 3*,2020,34898,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 4*,2020,51139,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Hôtel 5*,2020,37461,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Luxe,2020,6363,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Résidences Hôtelières,2020,25564,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Clubs Hôtels,2020,20930,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Maisons d'Hôtes,2020,32848,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_category,Autres*,2020,30180,False,evolution-par-categorie-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Marrakech,2012,56581,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Agadir+Taghazout,2012,34014,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Casablanca,2012,14472,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Tanger-Assilah,2012,8568,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Fès,2012,7785,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ifrane,2012,6663,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Oujda-Saidia,2012,7006,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Essaouira-Mogador,2012,5223,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ouarzazate,2012,6384,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Rabat,2012,5601,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Al Haouz,2012,3043,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Meknès,2012,3633,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,El Jadida-Mazagan,2012,2646,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Marrakech,2013,59298,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Agadir+Taghazout,2013,34762,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Casablanca,2013,14885,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Tanger-Assilah,2013,9448,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Fès,2013,8156,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ifrane,2013,8423,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Oujda-Saidia,2013,7781,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Essaouira-Mogador,2013,5354,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ouarzazate,2013,6630,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Rabat,2013,5866,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Al Haouz,2013,3149,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Meknès,2013,3729,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,El Jadida-Mazagan,2013,2674,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Marrakech,2014,60517,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Agadir+Taghazout,2014,37199,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Casablanca,2014,15141,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Tanger-Assilah,2014,10176,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Fès,2014,9429,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ifrane,2014,8542,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Oujda-Saidia,2014,7901,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Essaouira-Mogador,2014,5632,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ouarzazate,2014,6791,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Rabat,2014,5982,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Al Haouz,2014,3277,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Meknès,2014,4452,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,El Jadida-Mazagan,2014,2672,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Marrakech,2015,64556,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Agadir+Taghazout,2015,37824,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Casablanca,2015,15959,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Tanger-Assilah,2015,10672,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Fès,2015,9791,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ifrane,2015,8974,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Oujda-Saidia,2015,7894,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Essaouira-Mogador,2015,5876,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ouarzazate,2015,6863,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Rabat,2015,5982,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Al Haouz,2015,5243,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Meknès,2015,4563,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,El Jadida-Mazagan,2015,2740,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Marrakech,2016,67453,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Agadir+Taghazout,2016,38603,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Casablanca,2016,18751,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Tanger-Assilah,2016,11620,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Fès,2016,10094,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ifrane,2016,9014,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Oujda-Saidia,2016,7894,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Essaouira-Mogador,2016,6090,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ouarzazate,2016,6960,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Rabat,2016,6080,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Al Haouz,2016,5277,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Meknès,2016,4589,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,El Jadida-Mazagan,2016,2793,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Marrakech,2017,69486,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Agadir+Taghazout,2017,38823,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Casablanca,2017,18883,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Tanger-Assilah,2017,12176,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Fès,2017,10298,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ifrane,2017,9099,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Oujda-Saidia,2017,9052,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Essaouira-Mogador,2017,6185,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ouarzazate,2017,7251,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Rabat,2017,6458,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Al Haouz,2017,5667,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Meknès,2017,4648,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,El Jadida-Mazagan,2017,2793,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Marrakech,2018,71294,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Agadir+Taghazout,2018,38983,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Casablanca,2018,20416,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Tanger-Assilah,2018,12419,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Fès,2018,10346,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ifrane,2018,9149,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Oujda-Saidia,2018,9052,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Essaouira-Mogador,2018,6303,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ouarzazate,2018,7251,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Rabat,2018,6468,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Al Haouz,2018,5715,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Meknès,2018,4670,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,El Jadida-Mazagan,2018,2869,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Marrakech,2019,73048,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Agadir+Taghazout,2019,40136,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Casablanca,2019,21200,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Tanger-Assilah,2019,13497,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Fès,2019,10346,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ifrane,2019,9149,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Oujda-Saidia,2019,9116,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Essaouira-Mogador,2019,6481,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ouarzazate,2019,7290,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Rabat,2019,6468,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Al Haouz,2019,5995,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Meknès,2019,4705,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,El Jadida-Mazagan,2019,2949,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Marrakech,2020,73175,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Agadir+Taghazout,2020,40660,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Casablanca,2020,21417,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Tanger-Assilah,2020,14060,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Fès,2020,10586,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ifrane,2020,9149,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Oujda-Saidia,2020,9116,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Essaouira-Mogador,2020,8602,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Ouarzazate,2020,7302,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Rabat,2020,6654,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Al Haouz,2020,5995,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,Meknès,2020,4705,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+hotel_capacity_destination,El Jadida-Mazagan,2020,2949,False,evolution-par-destination-de-la-capacite-hoteliere-classee-en-lits.xlsx
+tourist_arrivals_nationality,Touristes Etrangers,2012,5011729,True,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,France,2012,1769710,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Espagne,2012,730882,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Royaume-Uni,2012,357347,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Allemagne,2012,199349,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Italie,2012,196186,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Etats Unis,2012,140045,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Belgique,2012,255290,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Hollande,2012,204767,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Maghreb,2012,219280,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Chine,2012,6899,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Scandinavie,2012,67165,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,MRE,2012,4363427,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Touristes Etrangers,2013,5323333,True,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,France,2013,1782056,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Espagne,2013,682834,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Royaume-Uni,2013,403325,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Allemagne,2013,237852,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Italie,2013,234912,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Etats Unis,2013,160033,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Belgique,2013,272593,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Hollande,2013,210859,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Maghreb,2013,270227,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Chine,2013,7871,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Scandinavie,2013,83999,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,MRE,2013,4722931,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Touristes Etrangers,2014,5437453,True,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,France,2014,1798190,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Espagne,2014,683761,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Royaume-Uni,2014,476550,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Allemagne,2014,255124,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Italie,2014,254209,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Etats Unis,2014,167267,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Belgique,2014,267308,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Hollande,2014,191158,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Maghreb,2014,213675,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Chine,2014,9403,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Scandinavie,2014,95193,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,MRE,2014,4845491,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Touristes Etrangers,2015,5151704,True,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,France,2015,1563568,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Espagne,2015,626896,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Royaume-Uni,2015,504475,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Allemagne,2015,286328,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Italie,2015,227961,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Etats Unis,2015,181468,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Belgique,2015,243815,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Hollande,2015,183349,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Maghreb,2015,195214,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Chine,2015,10515,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Scandinavie,2015,83554,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,MRE,2015,5025058,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Touristes Etrangers,2016,5103204,True,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,France,2016,1449757,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Espagne,2016,615720,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Royaume-Uni,2016,458561,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Allemagne,2016,260255,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Italie,2016,219334,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Etats Unis,2016,197858,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Belgique,2016,238984,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Hollande,2016,182379,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Maghreb,2016,209823,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Chine,2016,42844,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Scandinavie,2016,93009,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,MRE,2016,5228527,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Touristes Etrangers,2017,5864917,True,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,France,2017,1614011,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Espagne,2017,710729,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Royaume-Uni,2017,486262,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Allemagne,2017,331185,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Italie,2017,246312,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Etats Unis,2017,254531,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Belgique,2017,259658,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Hollande,2017,214016,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Maghreb,2017,207885,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Chine,2017,107434,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Scandinavie,2017,118460,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,MRE,2017,5484427,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Touristes Etrangers,2018,6679101,True,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,France,2018,1844397,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Espagne,2018,814069,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Royaume-Uni,2018,510516,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Allemagne,2018,394328,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Italie,2018,305505,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Etats Unis,2018,304960,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Belgique,2018,273535,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Hollande,2018,237539,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Maghreb,2018,214295,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Chine,2018,132081,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Scandinavie,2018,136157,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,MRE,2018,5609607,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Touristes Etrangers,2019,7043006,True,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,France,2019,1990813,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Espagne,2019,880818,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Royaume-Uni,2019,551499,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Allemagne,2019,413384,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Italie,2019,351916,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Etats Unis,2019,346702,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Belgique,2019,272328,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Hollande,2019,241065,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Maghreb,2019,227281,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Chine,2019,141050,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Scandinavie,2019,104264,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,MRE,2019,5889254,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Touristes Etrangers,2020,1407994,True,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,France,2020,412179,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Espagne,2020,200136,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Royaume-Uni,2020,113258,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Allemagne,2020,79077,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Italie,2020,57105,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Etats Unis,2020,54103,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Belgique,2020,40603,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Hollande,2020,40909,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Maghreb,2020,49240,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Chine,2020,20529,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,Scandinavie,2020,22119,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_nationality,MRE,2020,1369808,False,evolution-par-nationalite-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.AIR,2012,6018566,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Marrakech Ménara,2012,1704466,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Mohammed V,2012,2072133,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Agadir Almassira,2012,620892,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Tanger Ibn Battouta,2012,520313,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Fes-Saiss,2012,308680,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Rabat-Salé,2012,165599,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Laaroui,2012,335068,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oujda,2012,201287,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Essaouira,2012,14192,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oaurzazate,2012,20692,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Al Hoceima,2012,33036,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.MER,2012,1941411,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger Med,2012,1283665,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger,2012,453297,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Nador,2012,173138,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.TERRE,2012,1415179,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Bab Sebta,2012,955716,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Béni Anzar,2012,423511,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.AIR,2013,6691449,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Marrakech Ménara,2013,1945749,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Mohammed V,2013,2244025,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Agadir Almassira,2013,672779,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Tanger Ibn Battouta,2013,552301,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Fes-Saiss,2013,373996,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Rabat-Salé,2013,216177,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Laaroui,2013,329741,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oujda,2013,242308,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Essaouira,2013,41167,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oaurzazate,2013,18355,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Al Hoceima,2013,25674,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.MER,2013,1993108,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger Med,2013,1255511,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger,2013,497551,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Nador,2013,202191,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.TERRE,2013,1361707,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Bab Sebta,2013,927826,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Béni Anzar,2013,400409,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.AIR,2014,6949937,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Marrakech Ménara,2014,2127712,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Mohammed V,2014,2287427,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Agadir Almassira,2014,677415,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Tanger Ibn Battouta,2014,504430,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Fes-Saiss,2014,379615,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Rabat-Salé,2014,328844,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Laaroui,2014,296864,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oujda,2014,246585,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Essaouira,2014,32073,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oaurzazate,2014,18076,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Al Hoceima,2014,20047,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.MER,2014,2036256,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger Med,2014,1287987,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger,2014,504139,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Nador,2014,195402,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.TERRE,2014,1296751,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Bab Sebta,2014,886907,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Béni Anzar,2014,372393,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.AIR,2015,6772274,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Marrakech Ménara,2015,2018946,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Mohammed V,2015,2195330,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Agadir Almassira,2015,653281,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Tanger Ibn Battouta,2015,514425,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Fes-Saiss,2015,418920,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Rabat-Salé,2015,330339,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Laaroui,2015,298765,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oujda,2015,240298,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Essaouira,2015,33075,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oaurzazate,2015,16895,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Al Hoceima,2015,21655,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.MER,2015,2113132,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger Med,2015,1306118,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger,2015,496452,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Nador,2015,200662,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.TERRE,2015,1291356,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Bab Sebta,2015,879517,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Béni Anzar,2015,381192,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.AIR,2016,6803955,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Marrakech Ménara,2016,1836803,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Mohammed V,2016,2302466,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Agadir Almassira,2016,618100,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Tanger Ibn Battouta,2016,569166,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Fes-Saiss,2016,410869,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Rabat-Salé,2016,408442,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Laaroui,2016,318942,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oujda,2016,235559,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Essaouira,2016,34593,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oaurzazate,2016,13411,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Al Hoceima,2016,19360,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.MER,2016,2198274,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger Med,2016,1387661,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger,2016,478478,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Nador,2016,216609,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.TERRE,2016,1329502,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Bab Sebta,2016,899747,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Béni Anzar,2016,395602,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.AIR,2017,7619256,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Marrakech Ménara,2017,2039428,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Mohammed V,2017,2469405,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Agadir Almassira,2017,739447,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Tanger Ibn Battouta,2017,711604,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Fes-Saiss,2017,492418,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Rabat-Salé,2017,420603,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Laaroui,2017,343139,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oujda,2017,270977,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Essaouira,2017,43933,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oaurzazate,2017,16720,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Al Hoceima,2017,28481,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.MER,2017,2482494,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger Med,2017,1425155,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger,2017,594654,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Nador,2017,349342,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.TERRE,2017,1247594,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Bab Sebta,2017,865097,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Béni Anzar,2017,348348,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.AIR,2018,8399533,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Marrakech Ménara,2018,2554542,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Mohammed V,2018,2545734,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Agadir Almassira,2018,864229,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Tanger Ibn Battouta,2018,692511,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Fes-Saiss,2018,541353,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Rabat-Salé,2018,428196,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Laaroui,2018,335032,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oujda,2018,287256,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Essaouira,2018,52265,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oaurzazate,2018,21630,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Al Hoceima,2018,29194,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.MER,2018,2471635,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger Med,2018,1371880,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger,2018,659795,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Nador,2018,312585,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.TERRE,2018,1417540,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Bab Sebta,2018,992323,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Béni Anzar,2018,383462,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.AIR,2019,9081490,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Marrakech Ménara,2019,3093694,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Mohammed V,2019,2527306,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Agadir Almassira,2019,874336,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Tanger Ibn Battouta,2019,697941,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Fes-Saiss,2019,574188,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Rabat-Salé,2019,462914,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Laaroui,2019,354843,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oujda,2019,291963,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Essaouira,2019,60559,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oaurzazate,2019,45003,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Al Hoceima,2019,36656,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.MER,2019,2320959,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger Med,2019,1258640,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger,2019,670513,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Nador,2019,315461,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.TERRE,2019,1529811,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Bab Sebta,2019,1049168,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Béni Anzar,2019,435843,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.AIR,2020,2265090,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Marrakech Ménara,2020,657343,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Mohammed V,2020,716387,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Agadir Almassira,2020,194983,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Tanger Ibn Battouta,2020,190007,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Fes-Saiss,2020,162607,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Rabat-Salé,2020,104383,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Laaroui,2020,117353,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oujda,2020,69484,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Essaouira,2020,19236,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Oaurzazate,2020,10054,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,A Al Hoceima,2020,6143,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.MER,2020,293270,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger Med,2020,179745,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Tanger,2020,64774,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,P Nador,2020,42625,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T.TERRE,2020,219442,True,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Bab Sebta,2020,157483,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx
+tourist_arrivals_entry_point,T Béni Anzar,2020,49863,False,evolution-par-point-dentree-des-arrivees-des-touristes-aux-postes-frontieres.xlsx

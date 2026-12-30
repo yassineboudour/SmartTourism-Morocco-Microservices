@@ -1,0 +1,72 @@
+# Production overlay:
+# docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile llm up -d --build
+services:
+  db:
+    ports: !reset []
+
+  auth-service:
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      PGUSER: svc_auth
+      PGPASSWORD: ${AUTH_DB_PASSWORD:?Set AUTH_DB_PASSWORD in prod}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in prod}
+      TOURISM_ENABLE_DOCS: "0"
+      TOURISM_METRICS_LOOPBACK_ONLY: "1"
+
+  catalogue-service:
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      PGUSER: svc_catalogue
+      PGPASSWORD: ${CATALOGUE_DB_PASSWORD:?Set CATALOGUE_DB_PASSWORD in prod}
+      TOURISM_ENABLE_DOCS: "0"
+      TOURISM_METRICS_LOOPBACK_ONLY: "1"
+
+  planner-ml-service:
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      PGUSER: svc_planner_ml
+      PGPASSWORD: ${PLANNER_DB_PASSWORD:?Set PLANNER_DB_PASSWORD in prod}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in prod}
+      TOURISM_ENABLE_DOCS: "0"
+      TOURISM_METRICS_LOOPBACK_ONLY: "1"
+
+  ai-rag-service:
+    read_only: true
+    tmpfs: ["/tmp:size=128m,noexec,nosuid"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    extra_hosts: !reset []
+    environment:
+      PGUSER: svc_ai_rag
+      PGPASSWORD: ${RAG_DB_PASSWORD:?Set RAG_DB_PASSWORD in prod}
+      OLLAMA_URL: http://ollama:11434
+      HF_HUB_OFFLINE: "1"
+      TOURISM_ENABLE_DOCS: "0"
+      TOURISM_METRICS_LOOPBACK_ONLY: "1"
+
+  gateway:
+    ports: !override
+      - "80:80"
+      - "443:443"
+    environment:
+      TOURISM_DOMAIN: ${TOURISM_DOMAIN:?Set TOURISM_DOMAIN in prod}
+    volumes: !override
+      - ./gateway/Caddyfile.prod:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  ollama:
+    ports: !reset []
+
+volumes:
+  caddy_data:
+  caddy_config:

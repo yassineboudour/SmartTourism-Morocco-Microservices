@@ -1,0 +1,6 @@
+atlas-home.jpg — Illustration originale générée avec l’outil imagegen intégré
+pour l’écran d’accueil. Scène fictive, sans attribution à un lieu du catalogue.
+Source générée redimensionnée et compressée localement en JPEG (1 100 px).
+
+Prompt :
+Landscape 3:2 mobile tourism hero, editorial illustration of a Moroccan High Atlas valley, distant olive-green and blue mountain ridges, a small fictional terracotta kasbah on the right among palms, warm sand and golden morning light, tactile fine-grain travel print texture. Visually calm, premium, no people, no lettering, no logos. Keep the left third visually quiet and dark green for overlaid UI text.

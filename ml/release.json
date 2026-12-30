@@ -1,0 +1,52 @@
+{
+  "version": "1.2.0",
+  "weights": {
+    "category": 0.7,
+    "proximity": 0.3
+  },
+  "max_tv": 0.05,
+  "min_precision": 0.8,
+  "cases": [
+    [
+      31.63,
+      -8,
+      "Parc"
+    ],
+    [
+      33.57,
+      -7.6,
+      "Plage"
+    ],
+    [
+      34.03,
+      -5,
+      "Attraction touristique"
+    ],
+    [
+      35.77,
+      -5.81,
+      "Point de vue"
+    ]
+  ],
+  "categories": {
+    "Porte historique": 140,
+    "Attraction touristique": 687,
+    "Musée": 136,
+    "Monument historique": 66,
+    "Point de vue": 200,
+    "Galerie d'art": 27,
+    "Château / fortification": 212,
+    "Parc": 538,
+    "Jardin": 132,
+    "Montagne": 532,
+    "Site archéologique": 90,
+    "Plage": 192
+  },
+  "sha256": {
+    "ml/data/processed/places_ml.csv": "1a2bcdf48e66bac3ce6287624dae36597d9456440e46537866a811ffa968e20c",
+    "rag/data/processed/national_tourism_corpus_documentary.json": "d173906c661f972e5d5cec92458ed6104fb7eb76228abb2d5d4ba37bb093b3e2",
+    "ml/src/hybrid_recommender.py": "a819658c06ea1fae3aa5d2a3c55315e375957b6cbda592dfd2a37b94c14d65e7",
+    "data/processed/morocco_tourist_catalog.csv": "33d52d468c53b86a6d69233828ea8fe464330484c0fca89e7542c62a22d5e00d",
+    "data/processed/morocco_commune_assignments.csv": "4ae695c66e2317ea39bdd9d6bc5b7cf9fc31a2f9e37a242096a0f4df206885ac"
+  }
+}

@@ -1,0 +1,65 @@
+name: SmartTourism Microservices CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  python-microservices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python dev/check_guides.py
+      - run: shasum -a 256 -c database/migrations.sha256
+      - run: python -m pip install -r services/auth-service/requirements.txt -r services/planner-ml-service/requirements.txt pytest
+      - run: python -m pip install --no-deps -e ml
+      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.5,<3"
+      - run: python -m pip install sentence-transformers>=5,<6 requests>=2.32,<3
+      - run: python pipelines/sync_canonical_catalog.py --check
+      - run: python -m ml.validate_release
+      - run: python -m pytest tests ml/tests rag/tests -q
+
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx expo export --platform ios --platform android --output-dir "$RUNNER_TEMP/mobile"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose and build all service images
+        run: |
+          export POSTGRES_PASSWORD
+          POSTGRES_PASSWORD="$(openssl rand -hex 24)"
+          export AUTH_DB_PASSWORD CATALOGUE_DB_PASSWORD PLANNER_DB_PASSWORD RAG_DB_PASSWORD INTERNAL_SERVICE_TOKEN TOURISM_DOMAIN
+          AUTH_DB_PASSWORD="$(openssl rand -hex 16)"
+          CATALOGUE_DB_PASSWORD="$(openssl rand -hex 16)"
+          PLANNER_DB_PASSWORD="$(openssl rand -hex 16)"
+          RAG_DB_PASSWORD="$(openssl rand -hex 16)"
+          INTERNAL_SERVICE_TOKEN="$(openssl rand -hex 24)"
+          TOURISM_DOMAIN="api.example.invalid"
+          docker compose config -q
+          docker compose --profile llm config -q
+          docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile llm config -q
+          docker build -f database/Dockerfile.pgvector -t smarttourism-db:ci database
+          docker build -f services/auth-service/Dockerfile -t smarttourism-auth:ci .
+          docker build -f services/catalogue-service/Dockerfile -t smarttourism-catalogue:ci .
+          docker build -f services/planner-ml-service/Dockerfile -t smarttourism-planner-ml:ci .
+          docker build -f services/ai-rag-service/Dockerfile -t smarttourism-ai-rag:ci .

@@ -1,0 +1,215 @@
+name: smarttourism-microservices
+
+services:
+  db:
+    image: smarttourism-postgis-pgvector:16-3.4-0.8.7
+    platform: linux/amd64
+    build:
+      context: ./database
+      dockerfile: Dockerfile.pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-smarttourism}
+      POSTGRES_USER: ${POSTGRES_USER:-smarttourism}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "${TOURISM_DB_BIND:-127.0.0.1}:5433:5432"
+    volumes:
+      - smarttourism_ms_pgdata:/var/lib/postgresql/data
+    networks:
+      - smarttourism-net
+    mem_limit: 1536m
+    cpus: "1.5"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smarttourism} -d ${POSTGRES_DB:-smarttourism}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  auth-service:
+    image: smarttourism-auth-service:2.0.0
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB:-smarttourism}
+      PGUSER: ${AUTH_DB_USER:-smarttourism}
+      PGPASSWORD: ${AUTH_DB_PASSWORD:-${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}}
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-}
+      TOURISM_TRUSTED_PROXIES: ${TOURISM_TRUSTED_PROXIES:-}
+      TOURISM_ENABLE_DOCS: ${TOURISM_ENABLE_DOCS:-1}
+      TOURISM_METRICS_TOKEN: ${TOURISM_METRICS_TOKEN:-}
+      TOURISM_METRICS_LOOPBACK_ONLY: ${TOURISM_METRICS_LOOPBACK_ONLY:-0}
+    networks:
+      - smarttourism-net
+    mem_limit: 384m
+    cpus: "0.75"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/live', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  catalogue-service:
+    image: smarttourism-catalogue-service:2.0.0
+    build:
+      context: .
+      dockerfile: services/catalogue-service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB:-smarttourism}
+      PGUSER: ${CATALOGUE_DB_USER:-smarttourism}
+      PGPASSWORD: ${CATALOGUE_DB_PASSWORD:-${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}}
+      AUTH_SERVICE_URL: http://auth-service:8001
+      PLANNER_ML_URL: http://planner-ml-service:8003
+      AI_RAG_URL: http://ai-rag-service:8004
+      TOURISM_PUBLISH_GUIDE_NAMES: ${TOURISM_PUBLISH_GUIDE_NAMES:-0}
+      TOURISM_TRUSTED_PROXIES: ${TOURISM_TRUSTED_PROXIES:-}
+      TOURISM_ENABLE_DOCS: ${TOURISM_ENABLE_DOCS:-1}
+      TOURISM_METRICS_TOKEN: ${TOURISM_METRICS_TOKEN:-}
+      TOURISM_METRICS_LOOPBACK_ONLY: ${TOURISM_METRICS_LOOPBACK_ONLY:-0}
+    networks:
+      - smarttourism-net
+    mem_limit: 512m
+    cpus: "1.0"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/live', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  planner-ml-service:
+    image: smarttourism-planner-ml-service:2.0.0
+    build:
+      context: .
+      dockerfile: services/planner-ml-service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB:-smarttourism}
+      PGUSER: ${PLANNER_DB_USER:-smarttourism}
+      PGPASSWORD: ${PLANNER_DB_PASSWORD:-${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}}
+      AUTH_SERVICE_URL: http://auth-service:8001
+      INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:-}
+      TOURISM_TRUSTED_PROXIES: ${TOURISM_TRUSTED_PROXIES:-}
+      TOURISM_ENABLE_DOCS: ${TOURISM_ENABLE_DOCS:-1}
+      TOURISM_METRICS_TOKEN: ${TOURISM_METRICS_TOKEN:-}
+      TOURISM_METRICS_LOOPBACK_ONLY: ${TOURISM_METRICS_LOOPBACK_ONLY:-0}
+    networks:
+      - smarttourism-net
+    mem_limit: 768m
+    cpus: "1.0"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/live', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+  ai-rag-service:
+    image: smarttourism-ai-rag-service:2.0.0
+    build:
+      context: .
+      dockerfile: services/ai-rag-service/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      planner-ml-service:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB:-smarttourism}
+      PGUSER: ${RAG_DB_USER:-smarttourism}
+      PGPASSWORD: ${RAG_DB_PASSWORD:-${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}}
+      PLANNER_ML_URL: http://planner-ml-service:8003
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      TOURISM_LLM_TIMEOUT: ${TOURISM_LLM_TIMEOUT:-90}
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+      TOURISM_TRUSTED_PROXIES: ${TOURISM_TRUSTED_PROXIES:-}
+      TOURISM_ENABLE_DOCS: ${TOURISM_ENABLE_DOCS:-1}
+      TOURISM_METRICS_TOKEN: ${TOURISM_METRICS_TOKEN:-}
+      TOURISM_METRICS_LOOPBACK_ONLY: ${TOURISM_METRICS_LOOPBACK_ONLY:-0}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - smarttourism_ms_hf_cache:/home/smarttourism/.cache/huggingface
+    networks:
+      - smarttourism-net
+    mem_limit: 2g
+    cpus: "2.0"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/live', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 25s
+      retries: 3
+
+  gateway:
+    image: caddy:2.9-alpine
+    restart: unless-stopped
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      catalogue-service:
+        condition: service_healthy
+      planner-ml-service:
+        condition: service_healthy
+      ai-rag-service:
+        condition: service_healthy
+    ports:
+      - "${TOURISM_GATEWAY_BIND:-127.0.0.1}:${TOURISM_GATEWAY_PORT:-8000}:8000"
+    volumes:
+      - ./gateway/Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      - smarttourism-net
+    mem_limit: 256m
+    cpus: "0.5"
+
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:0.6.5}
+    profiles: ["llm"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - smarttourism_ms_ollama:/root/.ollama
+    networks:
+      - smarttourism-net
+    mem_limit: 4g
+    cpus: "4.0"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 20s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+networks:
+  smarttourism-net:
+    driver: bridge
+
+volumes:
+  smarttourism_ms_pgdata:
+  smarttourism_ms_hf_cache:
+  smarttourism_ms_ollama:
