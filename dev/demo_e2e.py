@@ -159,7 +159,7 @@ def _synthetic_user(tag: str, run_id: str) -> dict[str, str]:
     # Non-PII synthetic identity under RFC 2606 .invalid TLD + random runtime password
     return {
         "display_name": f"Demo User {tag.upper()} {run_id[:4]}",
-        "email": f"demo_{tag}_{run_id}@example.invalid",
+        "email": f"demo_{tag}_{run_id}@example.com",
         "password": f"Sm@rt{secrets.token_urlsafe(14)}9!",
     }
 
@@ -268,7 +268,7 @@ def run_demo(
             step="auth.nul_rejected",
             json_body={
                 "display_name": "Bad\x00Name",
-                "email": f"nul_{run_id}@example.invalid",
+                "email": f"nul_{run_id}@example.com",
                 "password": f"Sm@rt{secrets.token_urlsafe(14)}9!",
             },
         )

@@ -14,7 +14,10 @@ from psycopg_pool import ConnectionPool
 from ml.src.service import RecommendationRequest, RecommendationService
 from shared.http_hardening import InvalidCriteria
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = next(
+    (p for p in Path(__file__).resolve().parents if (p / "data" / "processed").is_dir()),
+    Path(__file__).resolve().parents[1],
+)
 
 BASE_CITIES = {
     "Marrakech": ("marrakech", "marrakesh", "مراكش"),

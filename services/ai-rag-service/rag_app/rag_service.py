@@ -21,7 +21,10 @@ from rag.src.tourism_intent import commune_assignments
 from rag.src.tourism_rag import TourismRAG, normalized
 from shared.http_hardening import DependencyUnavailable, InvalidCriteria
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = next(
+    (p for p in Path(__file__).resolve().parents if (p / "data" / "processed").is_dir()),
+    Path(__file__).resolve().parents[1],
+)
 
 
 def search_key(value: str) -> str:
