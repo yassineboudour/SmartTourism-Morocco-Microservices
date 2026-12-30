@@ -70,7 +70,7 @@ class Accounts:
         except psycopg.errors.UniqueViolation:
             raise AuthFailure(409) from None
 
-    def _issue(self, conn, user_id, session_id=None, expires=None):
+    def _issue(self, conn, user_id, session_id=None):
         now = datetime.now(timezone.utc)
         access, refresh = secrets.token_hex(32), secrets.token_hex(32)
         if session_id is None:
@@ -78,7 +78,7 @@ class Accounts:
             expires = now + SESSION_TTL
             conn.execute(
                 """
-                INSERT INTO app_auth.sessions (id, user_id, access_token_hash, access_expires_at, expires_at)
+                INSERT INTO app_auth.sessions (id, user_id, access_hash, access_expires_at, expires_at)
                 VALUES (%s,%s,%s,%s,%s)
                 """,
                 (session_id, user_id, digest(access), now + ACCESS_TTL, expires),
@@ -87,17 +87,17 @@ class Accounts:
             conn.execute(
                 """
                 UPDATE app_auth.sessions
-                SET access_token_hash=%s, access_expires_at=%s, updated_at=now()
+                SET access_hash=%s, access_expires_at=%s
                 WHERE id=%s
                 """,
                 (digest(access), now + ACCESS_TTL, session_id),
             )
         conn.execute(
             """
-            INSERT INTO app_auth.refresh_tokens (id, session_id, token_hash, expires_at)
-            VALUES (%s,%s,%s,%s)
+            INSERT INTO app_auth.refresh_tokens (token_hash, session_id)
+            VALUES (%s,%s)
             """,
-            (uuid.uuid4(), session_id, digest(refresh), expires),
+            (digest(refresh), session_id),
         )
         return {
             "access_token": access,
@@ -129,7 +129,7 @@ class Accounts:
                 SELECT u.id, u.display_name, u.email, u.created_at, u.updated_at, u.active
                 FROM app_auth.sessions s
                 JOIN app_auth.app_users u ON u.id = s.user_id
-                WHERE s.access_token_hash=%s AND s.revoked_at IS NULL AND u.active
+                WHERE s.access_hash=%s AND s.revoked_at IS NULL AND u.active
                   AND s.expires_at > now() AND s.access_expires_at > now()
                 """,
                 (digest(token),),
@@ -139,11 +139,12 @@ class Accounts:
         return user
 
     def refresh(self, token: str) -> dict:
+        reused = False
         with self.pool.connection() as conn:
             with conn.transaction():
                 row = conn.execute(
                     """
-                    SELECT r.id, r.used_at, r.expires_at, s.id AS session_id, s.user_id,
+                    SELECT r.token_hash, r.used_at, s.id AS session_id, s.user_id,
                            s.revoked_at, s.expires_at AS session_expires, u.active
                     FROM app_auth.refresh_tokens r
                     JOIN app_auth.sessions s ON s.id = r.session_id
@@ -156,27 +157,32 @@ class Accounts:
                     raise AuthFailure(401)
                 if row["used_at"] is not None:
                     conn.execute(
-                        "UPDATE app_auth.sessions SET revoked_at=now(), updated_at=now() "
+                        "UPDATE app_auth.sessions SET revoked_at=now() "
                         "WHERE id=%s AND revoked_at IS NULL",
                         (row["session_id"],),
                     )
-                    raise AuthFailure(401)
-                now = datetime.now(timezone.utc)
-                if (
-                    not row["active"]
-                    or row["revoked_at"] is not None
-                    or row["expires_at"] <= now
-                    or row["session_expires"] <= now
-                ):
-                    raise AuthFailure(401)
-                conn.execute("UPDATE app_auth.refresh_tokens SET used_at=now() WHERE id=%s", (row["id"],))
-                return self._issue(conn, row["user_id"], row["session_id"], row["session_expires"])
+                    reused = True
+                else:
+                    now = datetime.now(timezone.utc)
+                    if (
+                        not row["active"]
+                        or row["revoked_at"] is not None
+                        or row["session_expires"] <= now
+                    ):
+                        raise AuthFailure(401)
+                    conn.execute(
+                        "UPDATE app_auth.refresh_tokens SET used_at=now() WHERE token_hash=%s",
+                        (row["token_hash"],),
+                    )
+                    return self._issue(conn, row["user_id"], row["session_id"])
+        if reused:
+            raise AuthFailure(401)
 
     def logout(self, token: str) -> None:
         with self.pool.connection() as conn:
             conn.execute(
                 """
-                UPDATE app_auth.sessions SET revoked_at=now(), updated_at=now()
+                UPDATE app_auth.sessions SET revoked_at=now()
                 WHERE id = (SELECT session_id FROM app_auth.refresh_tokens WHERE token_hash=%s)
                 """,
                 (digest(token),),
