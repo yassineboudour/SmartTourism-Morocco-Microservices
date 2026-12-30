@@ -1,0 +1,66 @@
+{
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "dimension": 384,
+  "places": 2952,
+  "passages": 3061,
+  "encoded_this_run": 2844,
+  "seconds": 131.06860318100007,
+  "sample": {
+    "shape": [
+      4,
+      384
+    ],
+    "seconds": 0.18917345499994553,
+    "cosine_from_french": [
+      0.9999998807907104,
+      0.9866857528686523,
+      0.9226242303848267,
+      0.16422614455223083
+    ],
+    "peak_rss_bytes": 880099328
+  },
+  "multi_passage_examples": [
+    {
+      "place_id": 1,
+      "passages": 2
+    },
+    {
+      "place_id": 21,
+      "passages": 5
+    },
+    {
+      "place_id": 42,
+      "passages": 2
+    },
+    {
+      "place_id": 47,
+      "passages": 3
+    },
+    {
+      "place_id": 66,
+      "passages": 2
+    },
+    {
+      "place_id": 67,
+      "passages": 2
+    },
+    {
+      "place_id": 68,
+      "passages": 3
+    },
+    {
+      "place_id": 69,
+      "passages": 2
+    },
+    {
+      "place_id": 70,
+      "passages": 2
+    },
+    {
+      "place_id": 72,
+      "passages": 4
+    }
+  ],
+  "peak_rss_bytes": 1351041024
+}

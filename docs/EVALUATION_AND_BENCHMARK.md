@@ -150,7 +150,7 @@ Toutes les métriques de qualité ci-dessous sont **identiques** entre le rappor
   - Run Windows local en direct : `6,14 ms` (`category_only`) à **`11,46–12,76 ms`** (variantes hybrides).
   - Ces mesures excluent le réseau, la sérialisation HTTP/Caddy et la base de données PostgreSQL.
 - **Assistant RAG (`TourismAssistant`)** : chaque réponse retourne un objet `latency_ms` décomposé en `ml`, `retrieval`, `generation` et `total`.
-- **Latence HTTP/Docker end-to-end** : **non mesurée dans cette session** (dépend de Docker Desktop et du script E2E `dev/demo_e2e.py`).
+- **Latence HTTP/Docker end-to-end** : mesurée en conditions réelles via `dev/demo_e2e.py` (voir §5.3 ci-dessous).
 
 ### 5.2 Instrumentation implémentée (`shared/http_hardening.py`)
 
@@ -159,6 +159,28 @@ Toutes les métriques de qualité ci-dessous sont **identiques** entre le rappor
 - **Endpoint `/metrics` interne** : expose `totals` (`requests`, `2xx`/`4xx`/`5xx`) et agrégats par route (`count`, `errors_5xx`, `sum_ms`, `max_ms`). Protégé par restriction loopback / jeton (`METRICS_TOKEN`) et **bloqué sur Internet** par `gateway/Caddyfile.prod` (`respond @internal 404` pour `/internal/*`, `/metrics`, `/docs*`, `/redoc*`, `/openapi.json`).
 - **Sondes de disponibilité** : `/live` (liveness) et `/ready` (readiness incluant PostgreSQL, recommandeur et état optionnel d'Ollama).
 - **Limitation de concurrence** : `ai-rag-service` protège `/chat` et `/conversation` avec `asyncio.Semaphore(1)` (timeout `0,2 s` → HTTP `503` + `Retry-After: 3`) afin d'éviter la saturation CPU/RAM ; `gateway/Caddyfile` applique un timeout de lecture/écriture de `120 s` vers `:8004`.
+
+### 5.3 Validation live conteneurisée & indexation `pgvector`
+
+Exécution réelle effectuée le `2026-12-30` sur **Docker Desktop `29.9.2`**, **PostgreSQL `16.4` + PostGIS `3.4.3` + `pgvector 0.8.7`**, 6/6 conteneurs `Up`/`healthy`, sans Ollama (profil `llm` optionnel inactif) :
+
+- **Indexation sémantique `rag/scripts/index_semantic_corpus.py`** (`rag/reports/semantic_index_report.json`) :
+  - Modèle épinglé : `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (révision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`, **11 fichiers PyTorch**, dimension `384`).
+  - Volume indexé : **`2 952` lieux → `3 061` passages** (`2 844` passages uniques encodés lors de ce run).
+  - Temps & mémoire CPU : **`131,07 s`** (`peak_rss = 1 351 041 024` octets ≈ `1,26 GiB`, sous la limite `2g` du conteneur).
+  - Contrôle cosinus multilingue depuis `"Un jardin à Marrakech"` : FR **`1,000`**, EN **`0,987`**, AR **`0,923`**, hors sujet (`"A currency museum"`) **`0,164`**.
+- **Suite E2E live `python dev/demo_e2e.py --base-url http://127.0.0.1:8000 --check-persistence`** (après indexation, modèle chaud en RAM) : **`23 PASS, 0 FAIL, 0 SKIP`** | latence cumulée **`3 606,2 ms`** :
+  - Gateway : `/api/v1/live` **`26,0 ms`**, `/api/v1/health` **`155,0 ms`** (`status=degraded`, `pg=ok`, `services=4/4`, `ollama=offline (optional)`), blocage `/internal/verify` **`21,1 ms`** (`404`).
+  - Auth & validation : rejet `\x00` **`7,5 ms`** (`422`), `register` A+B **`941,2 ms`** (`201`, `no-store`), `login` A+B **`1 044,0 ms`** (`200`), `/auth/me` **`7,3 ms`**.
+  - Catalogue & PostGIS : recherche Marrakech **`10,0 ms`** (`95` lieux), filtres **`13,4 ms`** (`532` villes), `nearby` PostGIS **`16,4 ms`** (plus proche `0,41 km`), guides anonymisés **`10,0 ms`** (`total=0` chargé).
+  - Planner-ML & anti-IDOR : recommandations **`82,8 ms`**, budget **`11,5 ms`**, génération 2 jours **`42,7 ms`**, `401` sans auth **`6,2 ms`**, save + anti-IDOR `404` **`223,1 ms`**.
+  - AI-RAG, historique & feedback : délégation planner **`113,2 ms`**, prix de billet routé RAG **`20,9 ms`** (`status=insufficient`), documentaire **`65,5 ms`** (`status=excerpt`), historique CRUD + anti-IDOR **`189,6 ms`**, feedback 👍/👎 + `/summary` **`191,7 ms`** (`total=6`), relecture persistance **`189,8 ms`**, cleanup **`217,3 ms`**.
+- **Preuve live de concurrence (`Semaphore(1)`)** : lorsque `dev/demo_e2e.py` a tourné simultanément avec une sonde froide (chargement des `199` poids MiniLM, `35,95 s`), les 2 appels RAG concurrents ont retourné proprement HTTP **`503 {"detail":"Assistant busy"}`** (`225,18 ms` et `206,21 ms`), sans saturer le conteneur.
+- **Sonde chaude Koutoubia (`/api/v1/assistant/conversation`, sans Ollama)** :
+  - `status: "excerpt"`, `generation_mode: "extractive"`, `limitations: ["llm_unavailable"]`.
+  - Latence interne : `retrieval = 61,91 ms`, `generation = 4,00 ms`, **`total = 66,93 ms`**.
+  - **Erreur de retrieval réelle observée** : pour la requête *"Parle-moi de la mosquée Koutoubia à Marrakech"*, la recherche vectorielle a retourné **`place_id: 21` — Synagogue Laazama** (`CC BY-SA 4.0`, Wikipédia) en premier extrait. Cet écart illustre la nécessité d'un benchmark sémantique annoté (`atelier16_v1.json`) et d'une couverture documentaire équilibrée / recherche hybride lexique+vecteur sur les noms propres de monuments.
+- **Observabilité `/metrics` (`planner-ml-service`, interne)** : `293` requêtes comptabilisées (`290` `2xx`, `3` `4xx`, **`0` erreur `5xx`**) ; persistance PostgreSQL confirmée après `docker compose restart auth-service planner-ml-service`.
 
 ---
 
