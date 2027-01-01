@@ -17,7 +17,7 @@ from rag.src.national_enrichment import read_json
 from rag.src.semantic import DIMENSION, MODEL, REVISION, SemanticSearch, load_model
 from rag.src.targeted_retrieval import TargetedRetrieval
 from rag.src.tourism_assistant import TourismAssistant, confirmed_cities
-from rag.src.tourism_intent import commune_assignments
+from rag.src.tourism_intent import cities_in, commune_assignments
 from rag.src.tourism_rag import TourismRAG, normalized
 from shared.http_hardening import DependencyUnavailable, InvalidCriteria
 
@@ -26,11 +26,113 @@ ROOT = next(
     Path(__file__).resolve().parents[1],
 )
 
+MAX_DISTINCTIVE_DF = 15
+_MIN_DISTINCTIVE_LEN = 5
+_RAW_STOPWORDS = (
+    # French generic tourism & query terms
+    "mosquee", "mosquees", "jardin", "jardins", "palais", "musee", "musees",
+    "plage", "plages", "place", "places", "porte", "portes", "monument", "monuments",
+    "chateau", "fortification", "galerie", "galeries", "montagne", "montagnes",
+    "parcs", "sites", "archeologique", "archeologiques", "attraction", "attractions",
+    "touristique", "touristiques", "historique", "historiques", "medina", "kasbah",
+    "mellah", "grotte", "grottes", "source", "sources", "gorges", "vallee", "foret",
+    "dunes", "oasis", "village", "ville", "quartier", "centre", "espace", "maison",
+    "point", "vue", "hotel", "royal", "royale", "grand", "grande", "petit", "petite",
+    "ancien", "ancienne", "anciens", "anciennes", "nouveau", "nouvelle", "saint",
+    "sainte", "municipal", "municipale", "national", "nationale", "regional",
+    "public", "publique", "prive", "privee", "parle", "parler", "presente", "presenter",
+    "histoire", "trouve", "trouver", "visiter", "visite", "propose", "proposer",
+    "recommande", "recommander", "conseille", "conseiller", "cherche", "chercher",
+    "meilleur", "meilleure", "meilleurs", "meilleures", "belle", "belles", "beaux",
+    "endroit", "endroits", "lieux", "quels", "quelles", "quelle", "comment", "pourquoi",
+    "quand", "avant", "apres", "entre", "cette", "autres", "autre", "comme", "aussi",
+    "plusieurs", "toute", "toutes", "marocain", "marocaine", "marocains", "marocaines",
+    "cascades", "cascade", "palmeraie", "residence", "square", "promenade", "avenue",
+    "boulevard", "route", "march", "marche", "souks", "gravures", "rupestres", "koudia",
+    "plaza", "playa", "parque", "museo", "fuerte", "mirador", "baluarte", "dunas",
+    "rocks", "tower", "tours", "antique", "antiques", "famous", "great", "north",
+    "south", "ouest", "sud", "nord",
+    # English generic tourism & query terms
+    "garde", "gardens", "garden", "palace", "palaces", "museum", "museums",
+    "mosque", "mosques", "beach", "beaches", "castle", "castles", "gallery", "galleries",
+    "mountain", "mountains", "parks", "archaeological", "historical", "historic",
+    "tourist", "tourism", "attraction", "attractions", "ancient", "history", "about",
+    "where", "which", "would", "could", "should", "there", "their", "these", "those",
+    "please", "recommend", "suggest", "visit", "visiting", "places", "place",
+    "things", "created", "create", "built", "build", "house", "mount", "royal",
+    "national", "regional", "municipal", "water", "falls", "point", "square",
+    "street", "centre", "center", "market", "gates", "walls", "fortress", "citadel",
+    # Arabic generic tourism & query terms
+    "مسجد", "المسجد", "جامع", "الجامع", "حديقة", "الحديقة", "حدائق", "الحدائق",
+    "قصر", "القصر", "متحف", "المتحف", "متاحف", "المتاحف", "شاطئ", "الشاطئ",
+    "شواطئ", "الشواطئ", "ساحة", "الساحة", "باب", "الباب", "معلمة", "المعلمة",
+    "معالم", "المعالم", "قلعة", "القلعة", "قصبة", "القصبة", "موقع", "الموقع",
+    "مواقع", "المواقع", "أثري", "الأثري", "أثرية", "الأثرية", "تاريخي", "التاريخي",
+    "تاريخية", "التاريخية", "منتزه", "المنتزه", "منتزهات", "المنتزهات",
+    "جبل", "الجبل", "جبال", "الجبال", "مدينة", "المدينة", "القديمة", "القديم",
+    "جديد", "الجديد", "جديدة", "الجديدة", "كبير", "الكبير", "كبيرة", "الكبيرة",
+    "صغير", "الصغير", "صغيرة", "الصغيرة", "صومعة", "الصومعة", "منظر", "شلالات",
+    "الشلالات", "شلال", "قيسارية", "القيسارية", "الملكي", "الملكية", "الوطني",
+    "الوطنية", "البلدي", "البلدية", "الثقافي", "الثقافية", "المائية", "مولاي",
+    "سيدي", "أولاد", "حدثني", "تاريخ", "الموجود", "الموجودة", "توجد", "يوجد",
+    "المعروف", "المعروفة", "أين", "ماذا", "نعرف", "اقترح", "أقترح", "أفضل",
+    "زيارة", "أماكن", "الأماكن", "مكان", "المكان", "المغربي", "المغربية", "المغرب",
+    # Moroccan Arabic / Amazigh prefixes & common honorifics / geographic nouns
+    "moulay", "sidi", "lalla", "ouled", "hassan", "mohammed", "mohamed", "ahmed",
+    "jbel", "djebel", "adrar", "guelb", "oued", "kissariat", "zenith",
+    # Major cities & country / territory names (kept out of distinctive landmark tokens)
+    "maroc", "morocco", "marrakech", "marrakesh", "rabat", "casablanca",
+    "tanger", "tangier", "agadir", "meknes", "essaouira", "chefchaouen",
+    "ouarzazate", "dakhla", "tetouan", "oujda", "ifrane", "nador", "kenitra",
+    "mohammedia", "jadida", "taroudant", "errachidia", "tiznit", "merzouga",
+    "ceuta", "melilla", "مراكش", "الرباط", "الدار", "البيضاء", "طنجة",
+    "أكادير", "اكادير", "مكناس", "الصويرة", "شفشاون", "ورزازات", "الداخلة",
+    "تطوان", "وجدة", "إفران", "الناظور", "القنيطرة", "المحمدية",
+)
+
 
 def search_key(value: str) -> str:
     folded = "".join(c for c in unicodedata.normalize("NFKD", value) if not unicodedata.combining(c))
     folded = folded.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
     return normalized(folded)
+
+
+GENERIC_STOPWORDS: frozenset[str] = frozenset(search_key(word) for word in _RAW_STOPWORDS)
+
+
+def _place_aliases(place: dict) -> list[str]:
+    """Collect deduplicated name, bilingual split halves, and search_aliases."""
+    raw: list[str] = []
+    name = place.get("name")
+    if isinstance(name, str) and name.strip():
+        raw.append(name.strip())
+        if re.search(r"[\u0600-\u06ff]", name) and re.search(r"[A-Za-z]", name):
+            latin = re.sub(r"[\u0600-\u06ff\u2d30-\u2d7f]+", " ", name).strip()
+            arabic = " ".join(re.findall(r"[\u0600-\u06ff]+", name)).strip()
+            if latin:
+                raw.append(latin)
+            if arabic:
+                raw.append(arabic)
+    for alias in place.get("search_aliases", []):
+        if isinstance(alias, str) and alias.strip():
+            raw.append(alias.strip())
+    seen: set[str] = set()
+    aliases: list[str] = []
+    for item in raw:
+        key = search_key(item)
+        if key and key not in seen:
+            seen.add(key)
+            aliases.append(item)
+    return aliases
+
+
+def _documentary_bonus(row: dict) -> float:
+    kind = row.get("description_type")
+    if kind in {"encyclopedic", "documentary_synthesis"} or row.get("documentary_status") == "place_documented":
+        return 0.03
+    if kind == "osm_description":
+        return 0.01
+    return 0.0
 
 
 class Search:
@@ -41,11 +143,154 @@ class Search:
         self.model_unavailable = False
         self.lock = Lock()
         self.alias_ids: dict[str, set[int]] = {}
+        self.distinctive_token_ids: dict[str, set[int]] = {}
+        self._place_alias_tokens: dict[int, list[set[str]]] = {}
+        self._place_distinctive_tokens: dict[int, set[str]] = {}
+
+        token_places: dict[str, set[int]] = {}
         for place in self.places.values():
-            for alias in place.get("search_aliases", []):
+            pid = place["place_id"]
+            aliases = _place_aliases(place)
+            alias_token_sets: list[set[str]] = []
+            candidate_tokens: set[str] = set()
+            for alias in aliases:
                 key = search_key(alias)
-                if len(key) >= 6 and len(key.split()) >= 2:
-                    self.alias_ids.setdefault(key, set()).add(place["place_id"])
+                tokens = set(key.split())
+                if tokens:
+                    alias_token_sets.append(tokens)
+                if len(key) >= 6 and len(tokens) >= 2:
+                    self.alias_ids.setdefault(key, set()).add(pid)
+                for token in tokens:
+                    if len(token) >= _MIN_DISTINCTIVE_LEN and token not in GENERIC_STOPWORDS:
+                        candidate_tokens.add(token)
+            self._place_alias_tokens[pid] = alias_token_sets
+            for token in candidate_tokens:
+                token_places.setdefault(token, set()).add(pid)
+
+        self.distinctive_token_ids = {
+            token: pids
+            for token, pids in token_places.items()
+            if 1 <= len(pids) <= MAX_DISTINCTIVE_DF
+        }
+        for token, pids in self.distinctive_token_ids.items():
+            for pid in pids:
+                self._place_distinctive_tokens.setdefault(pid, set()).add(token)
+
+    def _match_distinctive_tokens(self, query_tokens: set[str]) -> set[str]:
+        matched: set[str] = set()
+        for token in query_tokens:
+            if token in self.distinctive_token_ids:
+                matched.add(token)
+            elif re.fullmatch(r"[\u0600-\u06ff]+", token):
+                if token.startswith("ال") and len(token) >= 7:
+                    stem = token[2:]
+                    if stem in self.distinctive_token_ids:
+                        matched.add(stem)
+                elif len(token) >= 5 and ("ال" + token) in self.distinctive_token_ids:
+                    matched.add("ال" + token)
+        return matched
+
+    def _passes_filters(self, row: dict, *, category=None, city=None, near=None) -> bool:
+        if category and category != row.get("category"):
+            return False
+        if city and search_key(city) != search_key(row.get("city") or ""):
+            return False
+        if near:
+            lat, lon, meters = near
+            distance = 111_195 * hypot(row["latitude"] - lat, (row["longitude"] - lon) * cos(radians(lat)))
+            if distance > meters:
+                return False
+        return True
+
+    def _lexical_matches(
+        self,
+        question: str,
+        *,
+        limit: int = 5,
+        category=None,
+        city=None,
+        near=None,
+        **_,
+    ) -> list[tuple[dict, int, float]]:
+        """Return (place_row, tier, score) sorted by tier then score.
+
+        tier 0: full multi-word alias/name match or exact single-word distinctive name match.
+        tier 1: distinctive proper-noun token match.
+        """
+        query_key = search_key(question)
+        query_tokens = set(query_key.split())
+        if not query_tokens:
+            return []
+
+        query_cities = {search_key(c) for c in cities_in(question)} if not city else set()
+        matched_distinctive = self._match_distinctive_tokens(query_tokens)
+
+        candidate_ids: set[int] = set()
+        for token in matched_distinctive:
+            candidate_ids.update(self.distinctive_token_ids[token])
+        query_padded = " " + query_key + " "
+        for alias, pids in self.alias_ids.items():
+            if " " + alias + " " in query_padded:
+                candidate_ids.update(pids)
+        # Also catch non-contiguous multi-word alias containment inside short queries
+        if len(candidate_ids) < len(self.places):
+            for pid, alias_sets in self._place_alias_tokens.items():
+                if pid in candidate_ids:
+                    continue
+                for words in alias_sets:
+                    if len(words) >= 2 and words <= query_tokens:
+                        candidate_ids.add(pid)
+                        break
+
+        ranked: list[tuple[dict, int, float]] = []
+        for pid in candidate_ids:
+            row = self.places.get(pid)
+            if not row or not self._passes_filters(row, category=category, city=city, near=near):
+                continue
+
+            city_bonus = (
+                0.08
+                if query_cities and search_key(row.get("city") or "") in query_cities
+                else 0.0
+            )
+            doc_bonus = _documentary_bonus(row)
+
+            # Check full alias/name match (skip generic single-word stopwords like "Musée" / "Jardin")
+            best_full: set[str] = set()
+            for words in self._place_alias_tokens.get(pid, ()):
+                if not words or not (words <= query_tokens):
+                    continue
+                if len(words) >= 2:
+                    if len(" ".join(words)) >= 6 and len(words) > len(best_full):
+                        best_full = words
+                else:
+                    single = next(iter(words))
+                    if single in matched_distinctive and not best_full:
+                        best_full = words
+
+            if best_full:
+                if len(best_full) >= 2:
+                    coverage = len(best_full) / max(len(query_tokens), 1)
+                    score = 1.0 + 0.05 * coverage + city_bonus + doc_bonus
+                else:
+                    exact_single = 0.05 if len(query_tokens) == 1 else 0.0
+                    score = 0.94 + exact_single + city_bonus + doc_bonus
+                ranked.append((row, 0, score))
+                continue
+
+            overlap = self._place_distinctive_tokens.get(pid, set()) & matched_distinctive
+            if not overlap:
+                continue
+            idf_sum = sum(
+                1.0 - (len(self.distinctive_token_ids[token]) - 1) / (2.0 * MAX_DISTINCTIVE_DF)
+                for token in overlap
+            )
+            token_strength = min(1.0, idf_sum)
+            score = 0.68 + 0.16 * token_strength + city_bonus + doc_bonus
+            ranked.append((row, 1, score))
+
+        ranked.sort(key=lambda item: (item[1], -item[2], item[0]["place_id"]))
+        return ranked[:limit]
 
     def named_place(self, question: str) -> int | None:
         words = " " + search_key(question) + " "
@@ -76,6 +321,8 @@ class Search:
         return rows
 
     def search(self, question: str, **filters):
+        limit = filters.get("limit", 5)
+        match_names = filters.get("match_names", True)
         if self.model_unavailable:
             return self.lexical(question, **filters)
         if self.model is None:
@@ -90,38 +337,68 @@ class Search:
                         return self.lexical(question, **filters)
         with self.pool.connection() as conn:
             results = SemanticSearch(conn, self.model).search(question, **filters)
+        if not match_names:
+            return self.attach_review(results[:limit]) if results else []
+
+        lexical_hits = self._lexical_matches(
+            question,
+            limit=max(limit, 10),
+            category=filters.get("category"),
+            city=filters.get("city"),
+            near=filters.get("near"),
+        )
         if not results:
-            return self.lexical(question, **filters)
-        target = self.named_place(question) if filters.get("match_names", True) else None
-        if target is not None:
-            results.sort(key=lambda result: result["place_id"] != target)
-        return self.attach_review(results)
+            rows = [
+                {**row, "passage": row["description"], "score": round(score, 6)}
+                for row, _tier, score in lexical_hits[:limit]
+            ]
+            return self.attach_review(rows)
+        if not lexical_hits:
+            return self.attach_review(results[:limit])
+
+        target = self.named_place(question)
+        by_id: dict[int, dict] = {}
+        sem_scores: dict[int, float] = {}
+        for row in results:
+            pid = row["place_id"]
+            if pid not in by_id:
+                by_id[pid] = row
+                sem_scores[pid] = float(row.get("score") or 0.0)
+
+        lex_info: dict[int, tuple[int, float]] = {}
+        for row, tier, lex_score in lexical_hits:
+            pid = row["place_id"]
+            lex_info[pid] = (tier, lex_score)
+            if pid not in by_id:
+                by_id[pid] = {**row, "passage": row["description"], "score": round(lex_score, 6)}
+            else:
+                fused_score = max(sem_scores.get(pid, 0.0), min(1.0, lex_score))
+                by_id[pid] = {**by_id[pid], "score": round(fused_score, 6)}
+
+        def rank_key(pid: int):
+            is_target = 0 if pid == target else 1
+            if pid in lex_info:
+                tier, lex_score = lex_info[pid]
+                combined = lex_score + 0.15 * sem_scores.get(pid, 0.0)
+                return (is_target, tier, -combined, pid)
+            return (is_target, 2, -sem_scores.get(pid, 0.0), pid)
+
+        ordered_ids = sorted(by_id, key=rank_key)[:limit]
+        return self.attach_review([by_id[pid] for pid in ordered_ids])
 
     def lexical(self, question: str, *, limit=5, category=None, city=None, near=None, **_):
-        query = set(search_key(question).split())
-        ranked = []
-        for row in self.places.values():
-            if category and category != row["category"] or city and search_key(city) != search_key(row.get("city") or ""):
-                continue
-            if near:
-                lat, lon, meters = near
-                distance = 111_195 * hypot(row["latitude"] - lat, (row["longitude"] - lon) * cos(radians(lat)))
-                if distance > meters:
-                    continue
-            aliases = [row["name"], *row.get("search_aliases", [])]
-            if re.search(r"[\u0600-\u06ff]", row["name"]) and re.search(r"[A-Za-z]", row["name"]):
-                aliases.extend(
-                    (
-                        re.sub(r"[\u0600-\u06ff]+", " ", row["name"]),
-                        " ".join(re.findall(r"[\u0600-\u06ff]+", row["name"])),
-                    )
-                )
-            names = [set(search_key(alias).split()) for alias in aliases if alias]
-            name = max((words for words in names if words and words <= query), key=len, default=set())
-            if not name:
-                continue
-            ranked.append({**row, "passage": row["description"], "score": len(name) / max(len(query), 1)})
-        return sorted(ranked, key=lambda row: (-row["score"], row["place_id"]))[:limit]
+        hits = self._lexical_matches(
+            question,
+            limit=limit,
+            category=category,
+            city=city,
+            near=near,
+        )
+        rows = [
+            {**row, "passage": row["description"], "score": round(score, 6)}
+            for row, _tier, score in hits
+        ]
+        return self.attach_review(rows)
 
 
 class Evidence:

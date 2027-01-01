@@ -1,7 +1,8 @@
 # Offline Evaluation Report — Deterministic Heuristic Ranker
 
 This controlled offline evaluation uses the real 2,952-place catalogue
-(2,811 eligible Moroccan places; 141 places in excluded territories Ceuta/Melilla),
+(2,801 eligible Moroccan places; 141 places in excluded territories Ceuta/Melilla;
+10 additional entries excluded by quality/spam/name filters),
 10 fixed Moroccan origins, K=10, and a 100 km radius for geographic methods.
 Category-only uses a national 2,500 km radius.
 
@@ -10,11 +11,11 @@ Category-only uses a national 2,500 km radius.
 
 | method              |   mean_distance_km |   median_distance_km |   constraint_compliance |   category_alignment |   category_coverage |   intra_list_category_diversity |   excluded_territory_rate |   duplicate_pair_rate |   documentary_coverage |   runtime_ms |   mean_result_count |   catalog_coverage |
 |:--------------------|-------------------:|---------------------:|------------------------:|---------------------:|--------------------:|--------------------------------:|--------------------------:|----------------------:|-----------------------:|-------------:|--------------------:|-------------------:|
-| category_only       |           303.729  |             286.346  |                       1 |                 1    |                 1.7 |                           0.264 |                         0 |                0.0022 |                   0    |       0.8843 |                  10 |             0.0249 |
-| category_geographic |            27.0557 |              24.462  |                       1 |                 1    |                 2   |                           0.366 |                         0 |                0      |                   0.54 |       2.8552 |                  10 |             0.0338 |
-| weighted_hybrid     |            22.1785 |              23.4839 |                       1 |                 1    |                 2   |                           0.362 |                         0 |                0      |                   0.48 |       2.7192 |                  10 |             0.0342 |
-| hybrid_diversified  |            22.3805 |              23.0131 |                       1 |                 1    |                 2   |                           0.41  |                         0 |                0      |                   0.48 |       2.7763 |                  10 |             0.0342 |
-| cold_start          |             3.1482 |               3.1273 |                       1 |                 0.18 |                 7.3 |                           0.832 |                         0 |                0      |                   0.55 |       2.7639 |                  10 |             0.0356 |
+| category_only       |           303.729  |             286.346  |                       1 |                 1    |                 1.7 |                           0.264 |                         0 |                0.0022 |                   0    |       3.3868 |                  10 |             0.025  |
+| category_geographic |            27.0557 |              24.462  |                       1 |                 1    |                 2   |                           0.366 |                         0 |                0      |                   0.54 |       5.6389 |                  10 |             0.0339 |
+| weighted_hybrid     |            22.1785 |              23.4839 |                       1 |                 1    |                 2   |                           0.362 |                         0 |                0      |                   0.48 |       5.2421 |                  10 |             0.0343 |
+| hybrid_diversified  |            22.3805 |              23.0131 |                       1 |                 1    |                 2   |                           0.41  |                         0 |                0      |                   0.48 |       5.6575 |                  10 |             0.0343 |
+| cold_start          |             3.1482 |               3.1273 |                       1 |                 0.18 |                 7.3 |                           0.832 |                         0 |                0      |                   0.55 |       5.7465 |                  10 |             0.0357 |
 
 ## Methodology and interpretation
 

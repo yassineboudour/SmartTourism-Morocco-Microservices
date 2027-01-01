@@ -122,7 +122,8 @@ def evaluate(output_dir: Path, top_k: int = 10, radius_km: float = 100.0) -> tup
     engine = SmartTourismRecommender()
     total_catalog = len(engine.places)
     excluded_count = len(engine.excluded_ids & set(engine.places["id"].astype(int).tolist()))
-    eligible_count = total_catalog - excluded_count
+    eligible_count = int(engine._eligible_mask.sum())
+    excluded_quality_count = total_catalog - excluded_count - eligible_count
 
     rows, recommendation_sets = [], {}
     for city, latitude, longitude, preferences in SCENARIOS:
@@ -194,6 +195,7 @@ def evaluate(output_dir: Path, top_k: int = 10, radius_km: float = 100.0) -> tup
         "catalog_size": total_catalog,
         "eligible_catalog_size": eligible_count,
         "excluded_territory_count": excluded_count,
+        "excluded_quality_count": excluded_quality_count,
         "input_sha256": input_sha256,
         "overlap_with_weighted_hybrid_jaccard": overlap_summary,
         "metrics": summary.to_dict("records"),
@@ -202,7 +204,17 @@ def evaluate(output_dir: Path, top_k: int = 10, radius_km: float = 100.0) -> tup
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     _plot(summary, output_dir / "evaluation_comparison.png")
-    _report(summary, overlap_summary, output_dir / "PHASE2_EVALUATION.md", top_k, radius_km, total_catalog, eligible_count, excluded_count)
+    _report(
+        summary,
+        overlap_summary,
+        output_dir / "PHASE2_EVALUATION.md",
+        top_k,
+        radius_km,
+        total_catalog,
+        eligible_count,
+        excluded_count,
+        excluded_quality_count,
+    )
     return summary, payload
 
 
@@ -232,12 +244,14 @@ def _report(
     total_catalog: int,
     eligible_count: int,
     excluded_count: int,
+    excluded_quality_count: int,
 ) -> None:
     table = summary.round(4).to_markdown(index=False)
     text = f"""# Offline Evaluation Report — Deterministic Heuristic Ranker
 
 This controlled offline evaluation uses the real {total_catalog:,}-place catalogue
-({eligible_count:,} eligible Moroccan places; {excluded_count:,} places in excluded territories Ceuta/Melilla),
+({eligible_count:,} eligible Moroccan places; {excluded_count:,} places in excluded territories Ceuta/Melilla;
+{excluded_quality_count:,} additional entries excluded by quality/spam/name filters),
 {len(SCENARIOS)} fixed Moroccan origins, K={top_k}, and a {radius:g} km radius for geographic methods.
 Category-only uses a national 2,500 km radius.
 

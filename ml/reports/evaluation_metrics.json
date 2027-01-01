@@ -5,8 +5,9 @@
   "radius_km": 100.0,
   "scenario_count": 10,
   "catalog_size": 2952,
-  "eligible_catalog_size": 2811,
+  "eligible_catalog_size": 2801,
   "excluded_territory_count": 141,
+  "excluded_quality_count": 10,
   "input_sha256": {
     "ml/data/processed/places_ml.csv": "1a2bcdf48e66bac3ce6287624dae36597d9456440e46537866a811ffa968e20c",
     "rag/data/processed/national_tourism_corpus_documentary.json": "d173906c661f972e5d5cec92458ed6104fb7eb76228abb2d5d4ba37bb093b3e2",
@@ -31,13 +32,13 @@
       "excluded_territory_rate": 0.0,
       "duplicate_pair_rate": 0.0022222222222222222,
       "documentary_coverage": 0.0,
-      "runtime_ms": 0.8842876879498363,
+      "runtime_ms": 3.386810000301921,
       "mean_result_count": 10.0,
-      "catalog_coverage": 0.024902170046246886
+      "catalog_coverage": 0.024991074616208496
     },
     {
       "method": "category_geographic",
-      "mean_distance_km": 27.055716717488984,
+      "mean_distance_km": 27.055716717489,
       "median_distance_km": 24.462017346725666,
       "constraint_compliance": 1.0,
       "category_alignment": 1.0,
@@ -46,14 +47,14 @@
       "excluded_territory_rate": 0.0,
       "duplicate_pair_rate": 0.0,
       "documentary_coverage": 0.54,
-      "runtime_ms": 2.8552499832585454,
+      "runtime_ms": 5.638909999834141,
       "mean_result_count": 10.0,
-      "catalog_coverage": 0.03379580220562078
+      "catalog_coverage": 0.033916458407711535
     },
     {
       "method": "weighted_hybrid",
-      "mean_distance_km": 22.17854773408853,
-      "median_distance_km": 23.48390856612441,
+      "mean_distance_km": 22.178547734088543,
+      "median_distance_km": 23.48390856612442,
       "constraint_compliance": 1.0,
       "category_alignment": 1.0,
       "category_coverage": 2.0,
@@ -61,14 +62,14 @@
       "excluded_territory_rate": 0.0,
       "duplicate_pair_rate": 0.0,
       "documentary_coverage": 0.48,
-      "runtime_ms": 2.719154197257012,
+      "runtime_ms": 5.242119999820716,
       "mean_result_count": 10.0,
-      "catalog_coverage": 0.03415154749199573
+      "catalog_coverage": 0.034273473759371655
     },
     {
       "method": "hybrid_diversified",
-      "mean_distance_km": 22.380526380368394,
-      "median_distance_km": 23.013086282235978,
+      "mean_distance_km": 22.380526380368405,
+      "median_distance_km": 23.01308628223599,
       "constraint_compliance": 1.0,
       "category_alignment": 1.0,
       "category_coverage": 2.0,
@@ -76,14 +77,14 @@
       "excluded_territory_rate": 0.0,
       "duplicate_pair_rate": 0.0,
       "documentary_coverage": 0.48,
-      "runtime_ms": 2.7763082762248814,
+      "runtime_ms": 5.657520000386285,
       "mean_result_count": 10.0,
-      "catalog_coverage": 0.03415154749199573
+      "catalog_coverage": 0.034273473759371655
     },
     {
       "method": "cold_start",
-      "mean_distance_km": 3.148201117426825,
-      "median_distance_km": 3.1273079370007286,
+      "mean_distance_km": 3.148201117426839,
+      "median_distance_km": 3.1273079370007593,
       "constraint_compliance": 1.0,
       "category_alignment": 0.18,
       "category_coverage": 7.3,
@@ -91,9 +92,9 @@
       "excluded_territory_rate": 0.0,
       "duplicate_pair_rate": 0.0,
       "documentary_coverage": 0.55,
-      "runtime_ms": 2.7639498002827168,
+      "runtime_ms": 5.746510000244598,
       "mean_result_count": 10.0,
-      "catalog_coverage": 0.03557452863749555
+      "catalog_coverage": 0.03570153516601214
     }
   ]
 }
