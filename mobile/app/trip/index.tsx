@@ -627,7 +627,7 @@ const useStyles = themed(colors => StyleSheet.create({
   clearDraftBtn: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' },
   routeBanner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 20, backgroundColor: colors.green, elevation: 4, shadowColor: '#000', shadowOpacity: 0.14, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } },
   routeBannerTitle: { color: colors.white, fontFamily: editorial, fontSize: 22 },
-  routeBannerMeta: { color: colors.gold, fontSize: 13, fontWeight: '700' },
+  routeBannerMeta: { color: colors.brandMarkIcon, fontSize: 13, fontWeight: '700' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, justifyContent: 'center', paddingHorizontal: 13, paddingVertical: 9, borderRadius: 18, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.white },
   chipActive: { backgroundColor: colors.green, borderColor: colors.green },

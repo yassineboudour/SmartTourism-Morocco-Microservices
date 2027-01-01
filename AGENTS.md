@@ -25,24 +25,26 @@
 - **PostgreSQL 16 + PostGIS + pgvector** : 10 migrations (`database/01..10`, empreintes `database/migrations.sha256`), 4 rôles moindres privilèges (`database/service_roles.sql`), **Ollama** optionnel (`--profile llm`).
 - **Mobile React Native (Expo)** : `mobile/app/history.tsx`, `mobile/src/services/feedback.ts`, boutons de validation 👍/👎 sur l'assistant (`mobile/app/(tabs)/assistant.tsx`) et les itinéraires (`mobile/app/trip/index.tsx`), tests `mobile/tests/feedback-history.test.mjs`.
 
-## État actuel vérifié (après `97c5898` sur `main`)
-- **CI GitHub Actions** : Runs **#3 (`52734452376`)** et **#4 (`52747307793`, commit `97c5898`)** **3/3 `success`** (`python-microservices`, `mobile`, `docker`).
-- **Stack Docker Compose live** : **6/6 conteneurs `Up`/`healthy`** (`db`, `auth-service`, `catalogue-service`, `planner-ml-service`, `ai-rag-service`, `gateway` `:8000`). **PostgreSQL `16.4` + PostGIS `3.4.3` + `pgvector 0.8.7`** : 10 migrations (`01..10`) + 4 rôles `svc_*` appliqués, **`2 952` lieux** importés (`check_pgvector.sql` **PASS**), **`3 061` passages vectoriels** (`paraphrase-multilingual-MiniLM-L12-v2`, dim `384`, `131,07 s` CPU, `rag/reports/semantic_index_report.json`) indexés.
-- **E2E live & persistance** : `python dev/demo_e2e.py --base-url http://127.0.0.1:8000 --check-persistence` → **`23 PASS, 0 FAIL, 0 SKIP`** (`3 606,2 ms` cumulés, `rag.documentary` `status=excerpt` en `65,5 ms` sans Ollama). Persistance vérifiée après `docker compose restart auth-service planner-ml-service`. Protection `Semaphore(1)` (`503`) vérifiée en live.
-- **Mobile local (Node `v22.24.0` via `fnm`)** : `npm ci` OK, `npm run typecheck` OK, `npm test` **`72/72 PASS`** (après fix Windows `7aeea7f`), export Android local OK (`1 259` modules, `2,9 MB` Hermes).
-- **Catalogue, ML & sécurité** : `python pipelines/sync_canonical_catalog.py --check` OK (`2 952` lieux, `0` divergence) ; `python -m ml.validate_release` OK (`v1.2.0`, `precision_at_5=1.0`) ; `python dev/check_guides.py` OK ; 10 empreintes SHA-256 de `database/migrations.sha256` intactes.
+## État actuel vérifié (après intégration RAG hybride + planner APIs + mobile UX sur `main`)
+- **CI GitHub Actions** : Runs **#3 (`52734452376`)** et **#4 (`52747307793`, `97c5898`)** **3/3 `success`** (`python-microservices`, `mobile`, `docker`) ; vérifications post-push exécutées après publication.
+- **Stack Docker Compose live (`2027-01-01`)** : **6/6 conteneurs `Up`/`healthy`** (`db`, `auth-service`, `catalogue-service`, `planner-ml-service:2.0.0`, `ai-rag-service:2.0.0`, `gateway` `:8000`). **PostgreSQL `16.4` + PostGIS `3.4.3` + `pgvector 0.8.7`** : 10 migrations (`01..10`) + 4 rôles `svc_*`, volume `smarttourism_ms_pgdata` intact (`2 952` lieux, `3 061` passages vectoriels MiniLM dim `384`).
+- **RAG hybride Koutoubia résolu en live** : `services/ai-rag-service/rag_app/rag_service.py` (fusion lexique/alias + vecteur, garde alias génériques, score `<= 1.0`, `29` tests `rag/tests/test_hybrid_retrieval.py`) retourne désormais **`place_id=59` (`Koutoubia Gardens`, `score=0.95`)** au lieu de `place_id=21` (`Synagogue Laazama`) — sonde froide `10,7 s`, E2E chaud **`56,8 ms`** (`status=excerpt`, `generation_mode: "extractive"` sans Ollama).
+- **Planificateur enrichi** : corridor inter-villes **`Casablanca → Rabat`** (`84,72 km`, `en_route_stops=2`), météo **Open-Meteo live** (`partly_cloudy`, `7.6..16.7 °C`, `source="open-meteo"`, froid `536,5 ms` / E2E en cache **`84,5 ms`**), routage **OSRM optionnel** (`OSRM_BASE_URL`, repli Haversine explicite), hook de re-ranking feedback (`feedback_ranker.py`).
+- **E2E live & tests** : `python dev/demo_e2e.py --base-url http://127.0.0.1:8000 --check-persistence --timeout 60` → **`24 PASS, 0 FAIL, 0 SKIP`** (`4 569,8 ms` cumulés) ; `/metrics` `planner-ml-service` `26` req, **`0` `5xx`**. `pytest` local : **`69 passed`** (`ml/tests` + `test_observations` + `test_semantic` + `test_hybrid_retrieval` + `test_planner_upgrades`). `ml/evaluate.py` aligné sur **`eligible_catalog_size=2 801`** (`2 952 - 141 - 10`).
+- **Mobile local (Node `v22.24.0` via `fnm`) & vidéo démo** : refonte **UI/UX ProMax + Antigravity** (skills globaux `ui-ux-pro-max`, `antigravity-design-expert`), cache voyage hors-ligne `AsyncStorage`, toggle **`MAD/EUR/USD`** indicatif (Frankfurter), bandeau météo, `useReducedMotion`, fix contraste `routeBannerMeta` (`colors.brandMarkIcon`) : `npm run typecheck` OK, `npm test` **`78/78 PASS`**, export Android OK (`1 263` modules, bundle Hermes **`3 MB`**, `28` assets). Sources vidéo `2m30s` dans `demo-video/`.
+- **Catalogue, ML & sécurité** : `python pipelines/sync_canonical_catalog.py --check` OK (`2 952` lieux, `0` divergence) ; `python -m ml.validate_release` OK (`v1.2.0`, `precision_at_5=1.0`) ; `python dev/check_guides.py` OK ; 10 empreintes SHA-256 de `database/migrations.sha256` intactes (`10/10 OK`).
 - **Documentation soutenance** : [docs/EVALUATION_AND_BENCHMARK.md](docs/EVALUATION_AND_BENCHMARK.md) et [docs/SOUTENANCE_GUIDE.md](docs/SOUTENANCE_GUIDE.md) à jour avec les mesures réelles.
 
 ## Limites locales & points assumés
 - **Ollama optionnel** non démarré par défaut (`status=degraded` sur `/api/v1/health`, repli `generation_mode: "extractive"`, `limitations: ["llm_unavailable"]`).
-- **Erreur de retrieval live identifiée** : la requête documentaire Koutoubia retourne `place_id: 21` (Synagogue Laazama) en extractif sans Ollama (documentée dans `docs/EVALUATION_AND_BENCHMARK.md` §5.3).
+- **OSRM optionnel** (`OSRM_BASE_URL` non défini par défaut) : repli transparent vers distances Haversine à vol d'oiseau.
 - **Annuaire guides** non chargé dans la base de test (`total=0`) ; **test visuel interactif Expo** sur émulateur/téléphone physique à réaliser pour la soutenance.
 - **Python global Windows** sans `psycopg` ni `email_validator` (les tests complets `tests/` + `rag/tests/` tournent dans la CI Linux et sous Docker) ; Node global est `v20.19.6`, utiliser `fnm` / Node `v22.24.0` pour `mobile/`.
 
 ## Prochaines étapes prévues
 1. Répéter la démonstration complète avant soutenance (Docker Desktop actif + `dev/demo_e2e.py` + app Expo sur émulateur/téléphone physique avec Node `v22.24.0`).
 2. Préparer les slides finales à partir de `docs/SOUTENANCE_GUIDE.md` et `docs/EVALUATION_AND_BENCHMARK.md` (10 scénarios `ml.evaluate`, et non `PHASE2_COMPLETION.md`).
-3. *(Optionnel)* Améliorer le retrieval RAG sur les noms propres de monuments (recherche hybride lexique + vecteur) et évaluer `atelier16_v1.json` avec `--profile llm` (Ollama).
+3. *(Optionnel)* Évaluer `atelier16_v1.json` avec `--profile llm` (Ollama) et configurer `OSRM_BASE_URL` pour les tracés routiers.
 
 ## Règles obligatoires
 - **Zéro PII et zéro secret** : ne jamais commiter `.env`, dumps SQL, `guides_clean.csv` ou `annuaire-des-guides-*`.

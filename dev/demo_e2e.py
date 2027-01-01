@@ -50,11 +50,12 @@ DRY_RUN_PLAN = [
     ("planner.recommendations", "POST /api/v1/recommendations (Marrakech) -> 200"),
     ("planner.budget", "POST /api/v1/planner/budget (transparent MAD calculation) -> 200"),
     ("planner.generate", "POST /api/v1/planner/generate (2 days, 2 travelers) -> 200"),
+    ("planner.corridor", "POST /api/v1/planner/generate (Casablanca -> Rabat corridor + weather) -> 200"),
     ("planner.trip_unauth_denied", "POST /api/v1/planner/trips without Bearer -> 401"),
     ("planner.trip_save_and_idor", "Save trip as A -> 201, read as B -> 404, read as A -> 200"),
     ("rag.delegate_planner", "POST /api/v1/assistant/conversation (trip prompt -> planner) -> 200"),
     ("rag.ticket_price", "POST /api/v1/assistant/conversation (Palais Bahia ticket -> rag) -> 200"),
-    ("rag.documentary", "POST /api/v1/assistant/conversation (Koutoubia documentary -> rag) -> 200"),
+    ("rag.documentary", "POST /api/v1/assistant/conversation (Koutoubia documentary -> rag, place_id=59) -> 200"),
     ("history.crud_and_idor", "POST /api/v1/history (A) -> 201, GET (A) -> 200, DELETE (B) -> 404"),
     ("feedback.submit_and_summary", "POST /api/v1/feedback (A👍, B👎), /mine (A), /summary -> 200"),
     ("persistence.verify", "Optional (--check-persistence): re-read saved trip, history, feedback"),
@@ -444,6 +445,39 @@ def run_demo(
 
     record("planner.generate", step_generate)
 
+    def step_corridor():
+        corridor_payload = {
+            "origin": "Casablanca",
+            "destination": "Rabat",
+            "days": 2,
+            "travelers": 2,
+            "budget": {"budget": 2500, "travelers": 2, "days": 2, "costs": []},
+        }
+        r = _request(base_url, "POST", "/api/v1/planner/generate", timeout=timeout, step="planner.corridor", json_body=corridor_payload)
+        _check(r.status == 200, f"expected 200, got {r.status}: {r.body_text[:160]}")
+        data = r.json()
+        summary = data.get("route_summary") or {}
+        _check(summary.get("origin") == "Casablanca", f"expected origin=Casablanca, got {summary.get('origin')}")
+        _check(summary.get("destination") == "Rabat", f"expected destination=Rabat, got {summary.get('destination')}")
+        stops = summary.get("en_route_stops", 0)
+        _check(isinstance(stops, int) and stops >= 1, f"expected en_route_stops >= 1, got {stops}")
+        days = data.get("days") or []
+        day0_weather = days[0].get("weather") if days else None
+        if isinstance(day0_weather, dict) and day0_weather.get("condition"):
+            weather_note = (
+                f"weather=open_meteo({day0_weather.get('condition')},"
+                f"{day0_weather.get('temp_min_c')}..{day0_weather.get('temp_max_c')}C)"
+            )
+        else:
+            weather_note = "weather=none (Open-Meteo unavailable or offline)"
+        _check(r.request_id_matches, f"X-Request-ID mismatch: sent {r.request_id}, got {r.echoed_request_id}")
+        return (
+            r,
+            f"Casablanca->Rabat ({summary.get('corridor_distance_km')} km, en_route_stops={stops}), {weather_note}",
+        )
+
+    record("planner.corridor", step_corridor)
+
     def step_trip_unauth():
         r = _request(base_url, "POST", "/api/v1/planner/trips", timeout=timeout, step="planner.unauth", json_body=trip_payload)
         _check(r.status == 401, f"expected 401 without Bearer, got {r.status}")
@@ -536,15 +570,23 @@ def run_demo(
             "/api/v1/assistant/conversation",
             timeout=timeout,
             step="rag.doc",
-            json_body={"message": "Parle-moi de la Koutoubia à Marrakech"},
+            json_body={"message": "Parle-moi de la mosquée Koutoubia à Marrakech"},
         )
         _check(r.status == 200, f"expected 200, got {r.status}: {r.body_text[:160]}")
         body = r.json()
         _check(body.get("kind") == "rag", f"expected kind=rag, got {body.get('kind')}")
-        rag_status = (body.get("rag") or {}).get("status")
+        rag = body.get("rag") or {}
+        rag_status = rag.get("status")
         _check(rag_status in ALLOWED_RAG_STATUSES, f"unexpected rag status: {rag_status}")
+        retrieved = rag.get("retrieved_places") or []
+        _check(len(retrieved) >= 1, f"expected at least 1 retrieved place, got 0 (rag={rag})")
+        top = retrieved[0]
+        top_id = top.get("place_id")
+        top_name = top.get("name") or top.get("title") or "?"
+        _check(top_id != 21, f"regression: retrieved Synagogue Laazama (place_id=21) instead of Koutoubia")
+        _check(top_id == 59, f"expected retrieved_places[0].place_id==59 (Koutoubia Gardens), got {top_id} ({top_name})")
         _check(r.request_id_matches, f"X-Request-ID mismatch: sent {r.request_id}, got {r.echoed_request_id}")
-        return r, f"grounded rag response, status={rag_status}"
+        return r, f"grounded rag response, status={rag_status}, top_place={top_id} ({top_name})"
 
     record("rag.documentary", step_rag_doc)
 

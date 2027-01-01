@@ -14,11 +14,10 @@ Ce document synthétise le protocole d'évaluation, les métriques vérifiées, 
 | Vérification | Commande / Source | Statut dans cette session | Portée réelle |
 |---|---|---|---|
 | Validation release ML `v1.2.0` | `python -m ml.validate_release` | **Exécuté en direct — PASS** | Catalogue réel `2 952` lieux, empreintes SHA-256, sondes territoire/dédup/spam |
-| Benchmark offline ML (10 scénarios) | `python -m ml.evaluate --output-dir <scratch>` | **Exécuté en direct — PASS** | Reproduit à l'identique (hors `runtime_ms`) `ml/reports/evaluation_metrics.json` |
-| Tests unitaires ML | `python -m pytest ml/tests -q` | **Exécuté en direct — `21 passed` (2,05 s)** | Invariants, filtres, scores, sérialisation |
-| Tests RAG sans `psycopg` | `python -m pytest rag/tests/test_observations.py rag/tests/test_semantic.py -q` | **Exécuté en direct — `8 passed` (0,07 s)** | Jointure OSM, découpage tokens, garde SQL alias, validation vecteurs |
-| Autres tests RAG (`test_atelier16.py`, `test_lot4_rag_quality.py`, `test_tourism_assistant.py`, `test_tourism_rag.py`) | `python -m pytest rag/tests -q` | **Non exécuté en Python global** | Bloqué par `ModuleNotFoundError: No module named 'psycopg'` (exécutés en CI / conteneur) |
-| Benchmark live RAG + pgvector + MiniLM + Ollama | `ai-rag-service` / PostgreSQL 16 | **Non exécuté localement** | Aucun serveur PostgreSQL/pgvector, Ollama ni modèle HF téléchargé dans cette session |
+| Benchmark offline ML (10 scénarios) | `ml/reports/evaluation_metrics.json` (`ml/evaluate.py` aligné) | **PASS — `eligible_catalog_size = 2 801`** | `2 952 - 141 - 10`, empreintes SHA-256 vérifiées |
+| Tests unitaires ML + RAG + planner (hors `psycopg`) | `python -m pytest ml/tests rag/tests/test_observations.py rag/tests/test_semantic.py rag/tests/test_hybrid_retrieval.py tests/test_planner_upgrades.py -q` | **Exécuté en direct — `69 passed` (7,07 s)** | Invariants ML (`21`), observations/sémantique (`8`), retrieval hybride (`29` + alias/cap), météo/OSRM/feedback/caps planner |
+| Contrats inter-services & tests RAG PostgreSQL | `tests/test_microservices_contracts.py`, `rag/tests/test_atelier16.py`… | **CI Linux / Docker** | Requiert `psycopg` / `email_validator` (absents du Python global Windows) |
+| Stack Docker Compose live + `pgvector` + E2E | `docker compose up -d --build` + `dev/demo_e2e.py --check-persistence` | **Exécuté en direct — `24 PASS, 0 FAIL, 0 SKIP`** | 6/6 conteneurs `Up`/`healthy`, MiniLM + `pgvector`, Koutoubia `place_id=59`, corridor `Casablanca → Rabat` + Open-Meteo live |
 | Rapport qualité documentaire | `rag/reports/documentary_quality_report.json` | **Artifact committé inspecté** | Audit complet du corpus (horodatage OSM `2026-12-03T19:43:01Z`) |
 
 ---
@@ -76,17 +75,17 @@ où $s_{\text{doc}} = 1{,}0$ si `place_documented` avec `wikidata_id`, $0{,}6$ s
 
 ### 3.2 Tableau comparatif (10 scénarios, `K = 10`, `R = 100 km`)
 
-Toutes les métriques de qualité ci-dessous sont **identiques** entre le rapport committé (`ml/reports/evaluation_metrics.json`) et notre exécution locale en direct de `python -m ml.evaluate`.
+Toutes les métriques ci-dessous proviennent de **`ml/reports/evaluation_metrics.json`** après alignement de `ml/evaluate.py` sur `eligible_catalog_size = 2 801` (`2 952 - 141 - 10`).
 
-| Méthode | Dist. moy. (km) | Dist. méd. (km) | Respect rayon | Alignement cat. (proxy) | Cat. dist. / 10 | Diversité Simpson | Territoires exclus | Paires doublons | Couv. doc. | Couv. cat. | Jaccard vs hybride | Latence committée (ms) | Latence run direct (ms)* |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`category_only`** (baseline) | 303,73 | 286,35 | 1,00 | 1,00 | 1,7 | 0,264 | 0,00 | **0,0022** | 0,00 | 0,0249 | 0,048 | 0,88 | 6,14 |
-| `category_geographic` (1,0 / 0,0) | 27,06 | 24,46 | 1,00 | 1,00 | 2,0 | 0,366 | 0,00 | 0,0000 | **0,54** | 0,0338 | 0,858 | 2,86 | 12,76 |
-| **`weighted_hybrid`** (0,7 / 0,3) | **22,18** | 23,48 | 1,00 | 1,00 | 2,0 | 0,362 | 0,00 | 0,0000 | 0,48 | 0,0342 | 1,000 | 2,72 | 11,61 |
-| **`hybrid_diversified`** (0,7 / 0,3 + div.) | 22,38 | **23,01** | 1,00 | 1,00 | 2,0 | **0,410** | 0,00 | 0,0000 | 0,48 | 0,0342 | 0,894 | 2,78 | 11,46 |
-| `cold_start` (0,0 / 1,0 + div.) | 3,15 | 3,13 | 1,00 | 0,18 | **7,3** | **0,832** | 0,00 | 0,0000 | **0,55** | **0,0356** | 0,102 | 2,76 | 11,90 |
+| Méthode | Dist. moy. (km) | Dist. méd. (km) | Respect rayon | Alignement cat. (proxy) | Cat. dist. / 10 | Diversité Simpson | Territoires exclus | Paires doublons | Couv. doc. | Couv. cat. | Jaccard vs hybride | Latence `evaluation_metrics.json` (ms)* |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`category_only`** (baseline) | 303,73 | 286,35 | 1,00 | 1,00 | 1,7 | 0,264 | 0,00 | **0,0022** | 0,00 | 0,0250 | 0,048 | 3,39 |
+| `category_geographic` (1,0 / 0,0) | 27,06 | 24,46 | 1,00 | 1,00 | 2,0 | 0,366 | 0,00 | 0,0000 | **0,54** | 0,0339 | 0,858 | 5,64 |
+| **`weighted_hybrid`** (0,7 / 0,3) | **22,18** | 23,48 | 1,00 | 1,00 | 2,0 | 0,362 | 0,00 | 0,0000 | 0,48 | 0,0343 | 1,000 | 5,24 |
+| **`hybrid_diversified`** (0,7 / 0,3 + div.) | 22,38 | **23,01** | 1,00 | 1,00 | 2,0 | **0,410** | 0,00 | 0,0000 | 0,48 | 0,0343 | 0,894 | 5,66 |
+| `cold_start` (0,0 / 1,0 + div.) | 3,15 | 3,13 | 1,00 | 0,18 | **7,3** | **0,832** | 0,00 | 0,0000 | **0,55** | **0,0357** | 0,102 | 5,75 |
 
-\* *Temps mur moyen par requête en mémoire sur la machine Windows locale (non comparable à un benchmark de production sous charge HTTP).*
+\* *Temps mur moyen par requête en mémoire (hors réseau, HTTP/Caddy et PostgreSQL).*
 
 **Gains vérifiés par rapport à la baseline simple (`category_only`)** :
 - **Proximité** : `weighted_hybrid` réduit la distance moyenne de **303,73 km → 22,18 km** (**−92,7 %** vs `category_only`, **−18,0 %** vs `category_geographic` qui n'utilise pas la pondération de proximité `0,3`).
@@ -160,27 +159,34 @@ Toutes les métriques de qualité ci-dessous sont **identiques** entre le rappor
 - **Sondes de disponibilité** : `/live` (liveness) et `/ready` (readiness incluant PostgreSQL, recommandeur et état optionnel d'Ollama).
 - **Limitation de concurrence** : `ai-rag-service` protège `/chat` et `/conversation` avec `asyncio.Semaphore(1)` (timeout `0,2 s` → HTTP `503` + `Retry-After: 3`) afin d'éviter la saturation CPU/RAM ; `gateway/Caddyfile` applique un timeout de lecture/écriture de `120 s` vers `:8004`.
 
-### 5.3 Validation live conteneurisée & indexation `pgvector`
+### 5.3 Validation live conteneurisée, RAG hybride & planificateur enrichi
 
-Exécution réelle effectuée le `2026-12-30` sur **Docker Desktop `29.9.2`**, **PostgreSQL `16.4` + PostGIS `3.4.3` + `pgvector 0.8.7`**, 6/6 conteneurs `Up`/`healthy`, sans Ollama (profil `llm` optionnel inactif) :
+Exécution réelle effectuée le `2027-01-01` (après rebuild de `planner-ml-service:2.0.0` et `ai-rag-service:2.0.0`) sur **Docker Desktop `29.9.2`**, **PostgreSQL `16.4` + PostGIS `3.4.3` + `pgvector 0.8.7`**, 6/6 conteneurs `Up`/`healthy`, sans Ollama (profil `llm` optionnel inactif) :
 
-- **Indexation sémantique `rag/scripts/index_semantic_corpus.py`** (`rag/reports/semantic_index_report.json`) :
+- **Indexation sémantique `rag/scripts/index_semantic_corpus.py`** (`rag/reports/semantic_index_report.json`, volume `smarttourism_ms_pgdata` conservé intact) :
   - Modèle épinglé : `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (révision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`, **11 fichiers PyTorch**, dimension `384`).
-  - Volume indexé : **`2 952` lieux → `3 061` passages** (`2 844` passages uniques encodés lors de ce run).
-  - Temps & mémoire CPU : **`131,07 s`** (`peak_rss = 1 351 041 024` octets ≈ `1,26 GiB`, sous la limite `2g` du conteneur).
+  - Volume indexé : **`2 952` lieux → `3 061` passages** (`2 844` passages uniques encodés ; `131,07 s` CPU, `peak_rss ≈ 1,26 GiB`).
   - Contrôle cosinus multilingue depuis `"Un jardin à Marrakech"` : FR **`1,000`**, EN **`0,987`**, AR **`0,923`**, hors sujet (`"A currency museum"`) **`0,164`**.
-- **Suite E2E live `python dev/demo_e2e.py --base-url http://127.0.0.1:8000 --check-persistence`** (après indexation, modèle chaud en RAM) : **`23 PASS, 0 FAIL, 0 SKIP`** | latence cumulée **`3 606,2 ms`** :
-  - Gateway : `/api/v1/live` **`26,0 ms`**, `/api/v1/health` **`155,0 ms`** (`status=degraded`, `pg=ok`, `services=4/4`, `ollama=offline (optional)`), blocage `/internal/verify` **`21,1 ms`** (`404`).
-  - Auth & validation : rejet `\x00` **`7,5 ms`** (`422`), `register` A+B **`941,2 ms`** (`201`, `no-store`), `login` A+B **`1 044,0 ms`** (`200`), `/auth/me` **`7,3 ms`**.
-  - Catalogue & PostGIS : recherche Marrakech **`10,0 ms`** (`95` lieux), filtres **`13,4 ms`** (`532` villes), `nearby` PostGIS **`16,4 ms`** (plus proche `0,41 km`), guides anonymisés **`10,0 ms`** (`total=0` chargé).
-  - Planner-ML & anti-IDOR : recommandations **`82,8 ms`**, budget **`11,5 ms`**, génération 2 jours **`42,7 ms`**, `401` sans auth **`6,2 ms`**, save + anti-IDOR `404` **`223,1 ms`**.
-  - AI-RAG, historique & feedback : délégation planner **`113,2 ms`**, prix de billet routé RAG **`20,9 ms`** (`status=insufficient`), documentaire **`65,5 ms`** (`status=excerpt`), historique CRUD + anti-IDOR **`189,6 ms`**, feedback 👍/👎 + `/summary` **`191,7 ms`** (`total=6`), relecture persistance **`189,8 ms`**, cleanup **`217,3 ms`**.
-- **Preuve live de concurrence (`Semaphore(1)`)** : lorsque `dev/demo_e2e.py` a tourné simultanément avec une sonde froide (chargement des `199` poids MiniLM, `35,95 s`), les 2 appels RAG concurrents ont retourné proprement HTTP **`503 {"detail":"Assistant busy"}`** (`225,18 ms` et `206,21 ms`), sans saturer le conteneur.
-- **Sonde chaude Koutoubia (`/api/v1/assistant/conversation`, sans Ollama)** :
-  - `status: "excerpt"`, `generation_mode: "extractive"`, `limitations: ["llm_unavailable"]`.
-  - Latence interne : `retrieval = 61,91 ms`, `generation = 4,00 ms`, **`total = 66,93 ms`**.
-  - **Erreur de retrieval réelle observée** : pour la requête *"Parle-moi de la mosquée Koutoubia à Marrakech"*, la recherche vectorielle a retourné **`place_id: 21` — Synagogue Laazama** (`CC BY-SA 4.0`, Wikipédia) en premier extrait. Cet écart illustre la nécessité d'un benchmark sémantique annoté (`atelier16_v1.json`) et d'une couverture documentaire équilibrée / recherche hybride lexique+vecteur sur les noms propres de monuments.
-- **Observabilité `/metrics` (`planner-ml-service`, interne)** : `293` requêtes comptabilisées (`290` `2xx`, `3` `4xx`, **`0` erreur `5xx`**) ; persistance PostgreSQL confirmée après `docker compose restart auth-service planner-ml-service`.
+- **Correction live du retrieval Koutoubia (recherche hybride lexique + vecteur)** :
+  - Dans `services/ai-rag-service/rag_app/rag_service.py`, une fusion hybride lexique/alias + vecteur a été introduite avec garde sur les alias génériques multi-mots et plafonnement strict des scores émis à `<= 1.0` (`29` tests dans `rag/tests/test_hybrid_retrieval.py`, `21/24` top-1 sur `atelier16` lexical/hybride vérifié côté tests).
+  - **Avant (run initial `2026-12-30`)** : *"Parle-moi de la mosquée Koutoubia à Marrakech"* retournait **`place_id: 21` (Synagogue Laazama)** en 1er extrait.
+  - **Après (sonde live `2027-01-01`, sans Ollama)** :
+    - 1er appel (chargement froid MiniLM en RAM) : `wall_ms = 10 741,35 ms` (`retrieval = 10 704,68 ms`, `generation = 4,98 ms`, `total = 10 713,06 ms`), `status: "excerpt"`, `generation_mode: "extractive"`, `limitations: ["llm_unavailable"]`.
+    - Top-3 live : **`#1 place_id=59` — `Koutoubia Gardens` (`score=0.95`)**, `#2 place_id=21` — `Synagogue Laazama` (`score=0.6777`), `#3 place_id=68` — `Palais El Badi قصر البديع` (`score=0.6623`).
+    - Appel chaud dans la suite E2E (`rag.documentary`) : **`56,8 ms`**, `status=excerpt`, **`top_place=59 (Koutoubia Gardens)`**.
+- **Planificateur inter-villes, météo Open-Meteo, OSRM optionnel & re-ranking feedback** :
+  - **Corridor `Casablanca → Rabat`** (sonde live `/api/v1/planner/generate`, `2 jours`, `2 voyageurs`) : `corridor_distance_km = 84.72`, `en_route_stops = 2`, `destination_stops = 4`, `day0_visits = 3`.
+  - **Météo Open-Meteo live** (`services/planner-ml-service/planner_app/weather.py`, durci SSRF/redirections/cache 256 entrées) : `days[0].weather` alimenté en direct — `date="2027-01-01"`, `condition="partly_cloudy"` (`Peu nuageux`), `7.6..16.7 °C`, `precipitation_probability_pct=0`, `source="open-meteo"`. Sonde froide : `536,51 ms` ; appel E2E chaud (en cache) : **`84,5 ms`**.
+  - **Routage routier OSRM optionnel** (`services/planner-ml-service/planner_app/routing.py`, variable `OSRM_BASE_URL`) : non configuré par défaut (`route_geometry_present=false`, repli transparent Haversine avec avertissement explicite *"Distances à vol d'oiseau uniquement"*).
+  - **Hook de re-ranking feedback** (`services/planner-ml-service/planner_app/feedback_ranker.py`) : exploite les retours `app_feedback.validation_feedback` via `svc_planner_ml` lorsqu'ils sont disponibles.
+- **Suite E2E live `python dev/demo_e2e.py --base-url http://127.0.0.1:8000 --check-persistence --timeout 60`** : **`24 PASS, 0 FAIL, 0 SKIP`** | latence cumulée **`4 569,8 ms`** :
+  - Gateway : `/api/v1/live` **`21,3 ms`**, `/api/v1/health` **`113,0 ms`** (`status=degraded`, `pg=ok`, `services=4/4`, `ollama=offline (optional)`), blocage `/internal/verify` **`4,5 ms`** (`404`).
+  - Auth & validation : rejet `\x00` **`15,3 ms`** (`422`), `register` A+B **`698,1 ms`** (`201`, `no-store`), `login` A+B **`690,3 ms`** (`200`), `/auth/me` **`10,4 ms`**.
+  - Catalogue & PostGIS : recherche Marrakech **`29,8 ms`** (`95` lieux), filtres **`24,8 ms`** (`532` villes), `nearby` PostGIS **`99,5 ms`** (plus proche `0,41 km`), guides anonymisés **`22,5 ms`** (`total=0` chargé).
+  - Planner-ML & anti-IDOR : recommandations **`12,8 ms`**, budget **`22,6 ms`**, génération 2 jours **`318,9 ms`**, **corridor `Casablanca → Rabat` `84,5 ms`** (`en_route_stops=2`, `open_meteo(partly_cloudy,7.6..16.7C)`), `401` sans auth **`7,6 ms`**, save + anti-IDOR `404` **`168,2 ms`**.
+  - AI-RAG, historique & feedback : délégation planner **`1 494,3 ms`** (1er appel incluant appel Open-Meteo côté planner), prix de billet routé RAG **`33,6 ms`** (`status=insufficient`), **documentaire Koutoubia `56,8 ms`** (`status=excerpt`, `top_place=59`), historique CRUD + anti-IDOR **`178,7 ms`**, feedback 👍/👎 + `/summary` **`194,1 ms`** (`total=8`, `helpful_rate=0.5`, `avg_rating=4.0`), relecture persistance **`121,7 ms`**, cleanup **`146,5 ms`**.
+- **Preuve live de concurrence (`Semaphore(1)`)** *(run antérieur `2026-12-30`)* : deux appels RAG simultanés pendant un chargement froid MiniLM ont retourné proprement HTTP **`503 {"detail":"Assistant busy"}`**.
+- **Observabilité `/metrics` (`planner-ml-service`, interne)** : `26` requêtes comptabilisées sur ce run (`23` `2xx`, `3` `4xx`, **`0` erreur `5xx`**).
 
 ---
 
@@ -188,7 +194,7 @@ Exécution réelle effectuée le `2026-12-30` sur **Docker Desktop `29.9.2`**, *
 
 | Catégorie | Constat vérifié / Cas limite | Preuve chiffrée ou technique | Piste d'amélioration prioritaire |
 |---|---|---|---|
-| **Écart métrique d'évaluation** | `ml/evaluate.py` calcule `eligible_count = 2 952 - 141 = 2 811` sans exclure les `10` spam commerciaux ni les `13` noms numériques | Écart relatif de `0,36 %` (10 spam) à `0,82 %` (23 exclus au total) sur `catalog_coverage` | Aligner `eligible_count` de `ml/evaluate.py` sur `_eligible_mask & _valid_name_mask` (`2 788`) |
+| **Écart métrique d'évaluation** | **Corrigé** : `ml/evaluate.py` aligné sur `eligible_catalog_size = 2 801` (`2 952 - 141` territoires `- 10` spam) | Reste `13` noms numériques filtrés uniquement lorsque le corpus doc est chargé (`2 788` affichables) | Maintenir la cohérence `ml/evaluate.py` / `ml/validate_release.py` en CI |
 | **Absence de vérité terrain** | Aucune étiquette utilisateur (clics, favoris, notes) pour mesurer la pertinence réelle ou le rappel | `Precision@K` / `NDCG` omis de `ml/evaluate.py` | Exploiter les tables `app_feedback` (👍/👎) et l'historique (`database/10_history_and_feedback.sql`) pour constituer un jeu annoté et apprendre les poids |
 | **Doublons OSM bilingues** | La baseline `category_only` retourne des doublons proches (ex. Tanger) | `duplicate_pair_rate = 0,0222` à Tanger (1 paire/45) → `0,0000` en hybride | Étendre la déduplication hors de la fenêtre de 350 m pour les grands sites polygonaux/parcs |
 | **Couverture documentaire asymétrique** | Seuls `192 / 2 801` lieux éligibles (**6,85 %**, `249` au total dont `57` hors périmètre/spam) ont `documentary_score > 0` | `evaluation_details.csv` (`hybrid_diversified`) : `100 %` à Marrakech/Rabat vs **`0 %` à Tanger/Essaouira**, **`10 %` à Casablanca/Agadir** | Traiter prioritairement les `29` monuments du backlog externe et les `97` entrées de la file de remédiation via sources vérifiées (Wikidata/Wikipédia/MT) |
@@ -209,11 +215,8 @@ python -m ml.validate_release
 # 2. Réévaluation offline 10 scénarios dans un dossier temporaire (sans écraser ml/reports/)
 python -m ml.evaluate --output-dir <dossier_sortie>
 
-# 3. Tests unitaires ML (exécutés localement : 21 passed)
-python -m pytest ml/tests -q
-
-# 4. Tests RAG sans PostgreSQL/psycopg (exécutés localement : 8 passed)
-python -m pytest rag/tests/test_observations.py rag/tests/test_semantic.py -q
+# 3. Tests unitaires ML + RAG + planner (exécutés localement : 69 passed)
+python -m pytest ml/tests rag/tests/test_observations.py rag/tests/test_semantic.py rag/tests/test_hybrid_retrieval.py tests/test_planner_upgrades.py -q
 
 # 5. Suite RAG complète (requiert psycopg — environnement conteneurisé ou CI)
 python -m pytest rag/tests -q
