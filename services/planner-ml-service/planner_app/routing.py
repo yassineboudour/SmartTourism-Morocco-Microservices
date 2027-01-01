@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import ipaddress
 import json
 import os
 import threading
@@ -13,6 +14,8 @@ import urllib.request
 DEFAULT_TIMEOUT_SECONDS = 2.5
 CACHE_TTL_SECONDS = 30 * 60
 MAX_GEOMETRY_POINTS = 250
+MAX_RESPONSE_BYTES = 1024 * 1024
+MAX_CACHE_ENTRIES = 256
 
 STRAIGHT_LINE_DURATION_NOTE = "Durée non calculée : aucun moteur d’itinéraire routier n’est connecté."
 OSRM_DURATION_NOTE = "Distance et durée routières estimées via OSRM (hors trafic temps réel)."
@@ -27,14 +30,42 @@ class RouteResult:
     geometry: list[list[float]] | None  # [[lat, lon], ...]
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.URLError("HTTP redirects are disabled for OSRM requests")
+
+
 def osrm_base_url() -> str:
     raw = os.getenv("OSRM_BASE_URL", "").strip().rstrip("/")
-    if not raw:
+    if not raw or any(ch.isspace() or ord(ch) < 32 for ch in raw):
         return ""
     parsed = urllib.parse.urlparse(raw)
-    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        return ""
+    if parsed.username or parsed.password or parsed.query or parsed.fragment:
+        return ""
+    try:
+        ip = ipaddress.ip_address(parsed.hostname)
+    except ValueError:
+        return raw
+    if ip.is_link_local or ip.is_multicast or ip.is_unspecified:
         return ""
     return raw
+
+
+def _store_cache_entry(
+    key: tuple[str, str, tuple[tuple[float, float], ...]],
+    value: RouteResult,
+) -> None:
+    now = time.monotonic()
+    with _CACHE_LOCK:
+        expired = [k for k, (expires_at, _) in _CACHE.items() if expires_at <= now]
+        for k in expired:
+            _CACHE.pop(k, None)
+        while len(_CACHE) >= MAX_CACHE_ENTRIES:
+            oldest_key = min(_CACHE, key=lambda k: _CACHE[k][0])
+            _CACHE.pop(oldest_key, None)
+        _CACHE[key] = (now + CACHE_TTL_SECONDS, value)
 
 
 def osrm_profile(transport: str | None) -> str:
@@ -97,14 +128,17 @@ def merge_route_geometries(
 
 
 def _fetch_json(url: str, timeout: float = DEFAULT_TIMEOUT_SECONDS) -> dict:
-    # Bypass local Windows/system proxies cleanly using stdlib only.
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    # Bypass local Windows/system proxies and block redirects using stdlib only.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirectHandler())
     request = urllib.request.Request(
         url,
         headers={"Accept": "application/json", "User-Agent": "SmartTourismMorocco-V2/1.2"},
     )
     with opener.open(request, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+        raw = response.read(MAX_RESPONSE_BYTES + 1)
+    if len(raw) > MAX_RESPONSE_BYTES:
+        raise ValueError("OSRM response exceeds maximum allowed size")
+    return json.loads(raw.decode("utf-8"))
 
 
 def parse_osrm_response(payload: dict, expected_legs: int) -> RouteResult | None:
@@ -169,8 +203,7 @@ def fetch_route(
     if parsed is None:
         return None
 
-    with _CACHE_LOCK:
-        _CACHE[cache_key] = (time.monotonic() + CACHE_TTL_SECONDS, parsed)
+    _store_cache_entry(cache_key, parsed)
     return RouteResult(
         legs=list(parsed.legs),
         geometry=[list(pt) for pt in parsed.geometry] if parsed.geometry is not None else None,

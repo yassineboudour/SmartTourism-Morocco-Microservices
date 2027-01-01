@@ -666,6 +666,14 @@ def generate(engine, request: TripRequest) -> TripPlan:
             if ordered_cl:
                 prev_anchor = ordered_cl[-1]
 
+    # Enforce declared per-day visit-minute cap (keep at least 1 visit per non-empty day).
+    max_visit_minutes = request.available_hours_per_day * 60
+    trimmed_for_hours = False
+    for bucket in day_buckets:
+        while len(bucket) > 1 and sum(_visit_minutes(row["category"], request.pace) for row in bucket) > max_visit_minutes:
+            bucket.pop()
+            trimmed_for_hours = True
+
     days: list[DayPlan] = []
     day_geometries: list[list[list[float]] | None] = []
     osrm_days_used = 0
@@ -705,7 +713,7 @@ def generate(engine, request: TripRequest) -> TripPlan:
             warnings[0] = "Distances routières estimées via OSRM lorsque disponibles; les autres tronçons restent à vol d’oiseau."
     route_geometry = merge_route_geometries(day_geometries) if any_osrm_used else None
 
-    if per_day < base_per_day:
+    if per_day < base_per_day or trimmed_for_hours:
         warnings.append("Le nombre de visites par jour a été adapté au temps disponible déclaré.")
     if any(not day.visits for day in days):
         warnings.append("Le catalogue ne fournit pas assez de lieux correspondants pour remplir toutes les journées.")

@@ -247,6 +247,22 @@ def create_app(
                 plan.route_geometry = merge_route_geometries(segments)
             plan.methodology["distance"] = "osrm_road_routing"
             plan.methodology["routing_engine"] = "osrm"
+        else:
+            # Invalidate stale combined polyline when the reordered day falls back to straight-line legs.
+            plan.route_geometry = None
+            has_any_road_leg = any(
+                v.from_previous is not None and v.from_previous.distance_kind == "road"
+                for other_day in plan.days
+                for v in other_day.visits
+            )
+            if has_any_road_leg:
+                plan.methodology["distance"] = "osrm_road_routing"
+                plan.methodology["routing_engine"] = "osrm"
+            else:
+                plan.methodology["distance"] = "haversine_straight_line"
+                plan.methodology["routing_engine"] = None
+                if plan.warnings:
+                    plan.warnings[0] = "Distances à vol d’oiseau uniquement; elles ne sont pas des distances routières."
         return _store(request, plan_id, user, plan)
 
     @router.post("/trips/{plan_id}/replace-visit", response_model=TripPlan)

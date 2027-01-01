@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 import importlib
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -25,9 +26,16 @@ from planner_app.trip_planner import RecommendationInput, TripRequest  # noqa: E
 class _FakeHttpResponse:
     def __init__(self, payload: dict):
         self._body = json.dumps(payload).encode("utf-8")
+        self._offset = 0
 
-    def read(self) -> bytes:
-        return self._body
+    def read(self, size: int = -1) -> bytes:
+        if size is None or size < 0:
+            chunk = self._body[self._offset :]
+            self._offset = len(self._body)
+            return chunk
+        chunk = self._body[self._offset : self._offset + size]
+        self._offset += len(chunk)
+        return chunk
 
     def __enter__(self):
         return self
@@ -485,25 +493,26 @@ def test_feedback_ranker_laplace_bounds_threshold_and_noop():
 
 def test_recommender_adapter_applies_feedback_and_explains_only_when_nonzero():
     injected_stubs = {}
-    if "psycopg" not in sys.modules:
+    adapter_was_loaded = "planner_app.recommender_adapter" in sys.modules
+    if importlib.util.find_spec("psycopg") is None:
         fake_psycopg = types.ModuleType("psycopg")
         fake_psycopg.Error = Exception
         fake_rows = types.ModuleType("psycopg.rows")
         fake_rows.dict_row = object()
         fake_psycopg.rows = fake_rows
+        sys.modules["psycopg"] = fake_psycopg
+        sys.modules["psycopg.rows"] = fake_rows
+        injected_stubs["psycopg"] = fake_psycopg
+        injected_stubs["psycopg.rows"] = fake_rows
+    if importlib.util.find_spec("psycopg_pool") is None:
         fake_pool_mod = types.ModuleType("psycopg_pool")
         fake_pool_mod.ConnectionPool = type(
             "ConnectionPool",
             (),
             {"check_connection": staticmethod(lambda conn: None), "__init__": lambda self, *a, **kw: None},
         )
-        for name, mod in (
-            ("psycopg", fake_psycopg),
-            ("psycopg.rows", fake_rows),
-            ("psycopg_pool", fake_pool_mod),
-        ):
-            sys.modules[name] = mod
-            injected_stubs[name] = mod
+        sys.modules["psycopg_pool"] = fake_pool_mod
+        injected_stubs["psycopg_pool"] = fake_pool_mod
 
     try:
         adapter = importlib.import_module("planner_app.recommender_adapter")
@@ -546,6 +555,8 @@ def test_recommender_adapter_applies_feedback_and_explains_only_when_nonzero():
         assert "retours utilisateurs" not in res["items"][2]["explanation"]
         assert "feedback_adjustment" not in res["items"][2]
     finally:
+        if injected_stubs and not adapter_was_loaded:
+            sys.modules.pop("planner_app.recommender_adapter", None)
         for name in injected_stubs:
             sys.modules.pop(name, None)
 
@@ -564,3 +575,243 @@ def test_backward_compatibility_when_external_apis_disabled():
     assert leg.distance_kind == "straight_line"
     assert leg.duration_minutes is None
     assert leg.duration_note == "Durée non calculée : aucun moteur d’itinéraire routier n’est connecté."
+
+
+def test_weather_default_disabled_under_pytest(monkeypatch):
+    monkeypatch.delenv("WEATHER_API_ENABLED", raising=False)
+    monkeypatch.setenv("PYTEST_CURRENT_TEST", "tests/test_planner_upgrades.py::test_x (call)")
+    assert weather.weather_api_enabled() is False
+
+    monkeypatch.setenv("WEATHER_API_ENABLED", "true")
+    assert weather.weather_api_enabled() is True
+
+    monkeypatch.delenv("WEATHER_API_ENABLED", raising=False)
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    assert weather.weather_api_enabled() is True
+
+
+def test_ssrf_redirects_response_size_and_cache_bounds(monkeypatch):
+    for bad_url in (
+        "https://osrm.example.com\r\nX-Injected: 1",
+        "https://user:pass@osrm.example.com",
+        "https://osrm.example.com?foo=bar",
+        "https://osrm.example.com#frag",
+        "http://169.254.169.254/latest/meta-data",
+        "http://0.0.0.0:5000",
+        "http://224.0.0.1:5000",
+    ):
+        monkeypatch.setenv("OSRM_BASE_URL", bad_url)
+        assert routing.osrm_base_url() == "", f"Expected rejected URL: {bad_url!r}"
+
+    for allowed_url in ("http://127.0.0.1:5000", "http://osrm:5000", "https://router.project-osrm.org"):
+        monkeypatch.setenv("OSRM_BASE_URL", allowed_url)
+        assert routing.osrm_base_url() == allowed_url
+
+    # Redirect handlers refuse HTTP redirects explicitly
+    with pytest.raises(urllib.error.URLError):
+        weather._NoRedirectHandler().redirect_request(None, None, 302, "Found", {}, "http://169.254.169.254")
+    with pytest.raises(urllib.error.URLError):
+        routing._NoRedirectHandler().redirect_request(None, None, 302, "Found", {}, "http://169.254.169.254")
+
+    # Oversized JSON responses are rejected cleanly (return None via fetch_*)
+    class _OversizedResponse:
+        def read(self, size=-1):
+            return b"x" * (weather.MAX_RESPONSE_BYTES + 1 if size < 0 else size)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setenv("WEATHER_API_ENABLED", "true")
+    monkeypatch.setattr(weather.urllib.request, "build_opener", lambda *h: _FakeOpener(lambda r, t: _OversizedResponse()))
+    assert weather.fetch_daily_weather(31.63, -8.00, 1) is None
+
+    monkeypatch.setenv("OSRM_BASE_URL", "https://osrm.example.test")
+    monkeypatch.setattr(routing.urllib.request, "build_opener", lambda *h: _FakeOpener(lambda r, t: _OversizedResponse()))
+    assert routing.fetch_route([{"latitude": 31.6, "longitude": -8.0}, {"latitude": 31.7, "longitude": -8.1}]) is None
+
+    # Cache stays bounded at MAX_CACHE_ENTRIES
+    sample_day = [
+        weather.DayWeather(date="2027-05-01", condition="clear", label_fr="Ensoleillé", temp_min_c=15.0, temp_max_c=25.0)
+    ]
+    for i in range(weather.MAX_CACHE_ENTRIES + 20):
+        weather._store_cache_entry((round(i * 0.01, 2), -8.0, 1), sample_day)
+    assert len(weather._CACHE) == weather.MAX_CACHE_ENTRIES
+
+    sample_route = routing.RouteResult(legs=[(1.0, 5)], geometry=[[31.6, -8.0], [31.7, -8.1]])
+    for i in range(routing.MAX_CACHE_ENTRIES + 20):
+        routing._store_cache_entry(("https://osrm.example.test", "driving", ((i, -8.0), (i + 1, -8.0))), sample_route)
+    assert len(routing._CACHE) == routing.MAX_CACHE_ENTRIES
+
+
+def test_visit_minutes_cap_enforced_for_two_hour_day(monkeypatch):
+    monkeypatch.setenv("WEATHER_API_ENABLED", "false")
+    museum_engine = _FakeEngine(
+        [
+            {
+                "place_id": 20,
+                "name": "Musée A",
+                "category": "Musée",
+                "latitude": 31.631,
+                "longitude": -7.991,
+                "city": "Marrakech",
+                "score": 0.99,
+                "osm_tags": {},
+            },
+            {
+                "place_id": 21,
+                "name": "Musée B",
+                "category": "Musée",
+                "latitude": 31.632,
+                "longitude": -7.992,
+                "city": "Marrakech",
+                "score": 0.95,
+                "osm_tags": {},
+            },
+            {
+                "place_id": 22,
+                "name": "Musée C",
+                "category": "Musée",
+                "latitude": 31.633,
+                "longitude": -7.993,
+                "city": "Marrakech",
+                "score": 0.92,
+                "osm_tags": {},
+            },
+            {
+                "place_id": 23,
+                "name": "Musée D",
+                "category": "Musée",
+                "latitude": 31.634,
+                "longitude": -7.994,
+                "city": "Marrakech",
+                "score": 0.90,
+                "osm_tags": {},
+            },
+        ]
+    )
+    req = _make_trip_request(days=2, available_hours_per_day=2, pace="active")
+    plan = trip_planner.generate(museum_engine, req)
+    assert all(day.visit_minutes <= 120 for day in plan.days)
+    assert any("adapté au temps disponible" in w for w in plan.warnings)
+
+
+def test_reorder_day_clears_stale_osrm_geometry_on_fallback(monkeypatch):
+    injected_stubs = {}
+    mods_before = set(sys.modules)
+    if importlib.util.find_spec("psycopg") is None:
+        fake_psycopg = types.ModuleType("psycopg")
+        fake_psycopg.Error = Exception
+        fake_rows = types.ModuleType("psycopg.rows")
+        fake_rows.dict_row = object()
+        fake_psycopg.rows = fake_rows
+        sys.modules["psycopg"] = fake_psycopg
+        sys.modules["psycopg.rows"] = fake_rows
+        injected_stubs["psycopg"] = fake_psycopg
+        injected_stubs["psycopg.rows"] = fake_rows
+    if importlib.util.find_spec("psycopg_pool") is None:
+        fake_pool_mod = types.ModuleType("psycopg_pool")
+        fake_pool_mod.ConnectionPool = type(
+            "ConnectionPool",
+            (),
+            {"check_connection": staticmethod(lambda conn: None), "__init__": lambda self, *a, **kw: None},
+        )
+        sys.modules["psycopg_pool"] = fake_pool_mod
+        injected_stubs["psycopg_pool"] = fake_pool_mod
+
+    try:
+        from fastapi.testclient import TestClient
+        import uuid as _uuid
+
+        from planner_app import main as planner_main
+        from shared.auth_client import require_user
+        from shared.config import ServiceSettings
+
+        plan_id = _uuid.uuid4()
+        user_id = "00000000-0000-0000-0000-000000000001"
+        base_engine = _FakeEngine(_sample_marrakech_places()[:2])
+        initial_plan = trip_planner.generate(base_engine, _make_trip_request(days=1)).model_copy(
+            update={
+                "plan_id": str(plan_id),
+                "route_geometry": [[31.6417, -8.0031], [31.6380, -8.0100]],
+                "methodology": {"distance": "osrm_road_routing", "routing_engine": "osrm"},
+                "warnings": ["Distances et durées routières estimées via OSRM (hors trafic temps réel)."],
+            }
+        )
+        # Mark initial leg as road to confirm reorder replaces it cleanly on fallback
+        initial_plan.days[0].visits[1].from_previous = trip_planner.TravelLeg(
+            distance_km=2.0,
+            distance_kind="road",
+            duration_minutes=10,
+            duration_note=routing.OSRM_DURATION_NOTE,
+        )
+
+        saved_store = {str(plan_id): initial_plan.model_dump(mode="json")}
+
+        class _StoreResult:
+            def __init__(self, rows):
+                self._rows = rows
+
+            def fetchone(self):
+                return self._rows[0] if self._rows else None
+
+        class _StoreConn:
+            def execute(self, sql, params=()):
+                q = " ".join(sql.split()).upper()
+                if q.startswith("SELECT PLAN FROM APP_TRAVEL.SAVED_PLANS"):
+                    pid = str(params[0])
+                    return _StoreResult([{"plan": json.loads(json.dumps(saved_store[pid]))}] if pid in saved_store else [])
+                if q.startswith("UPDATE APP_TRAVEL.SAVED_PLANS"):
+                    pid = str(params[3])
+                    saved_store[pid] = json.loads(params[2])
+                    return _StoreResult([{"id": pid}])
+                return _StoreResult([])
+
+        class _StorePool:
+            closed = False
+
+            def open(self):
+                pass
+
+            def close(self):
+                pass
+
+            @contextmanager
+            def connection(self, timeout=None):
+                yield _StoreConn()
+
+        base_engine.pool = _StorePool()
+        base_engine.open = lambda: None
+        base_engine.close = lambda: None
+        base_engine.db_healthy = lambda: True
+
+        app = planner_main.create_app(
+            ServiceSettings(origins=("http://localhost:8081",)),
+            engine_factory=lambda: base_engine,
+        )
+        app.dependency_overrides[require_user] = lambda: {"id": user_id, "email": "alice@example.com"}
+
+        monkeypatch.setenv("OSRM_BASE_URL", "")
+        with TestClient(app) as client:
+            ids = [v.place_id for v in initial_plan.days[0].visits]
+            resp = client.post(
+                f"/api/v1/planner/trips/{plan_id}/reorder",
+                json={"day": 1, "place_ids": list(reversed(ids))},
+            )
+            assert resp.status_code == 200
+            body = resp.json()
+            assert body["route_geometry"] is None
+            assert body["methodology"]["distance"] == "haversine_straight_line"
+            assert body["methodology"]["routing_engine"] is None
+            assert body["days"][0]["visits"][1]["from_previous"]["distance_kind"] == "straight_line"
+            assert body["days"][0]["visits"][1]["from_previous"]["duration_minutes"] is None
+            assert body["warnings"][0] == "Distances à vol d’oiseau uniquement; elles ne sont pas des distances routières."
+    finally:
+        if injected_stubs:
+            for mod_name in ("planner_app.main", "planner_app.recommender_adapter", "planner_app.feedback_routes"):
+                if mod_name not in mods_before:
+                    sys.modules.pop(mod_name, None)
+            for name in injected_stubs:
+                sys.modules.pop(name, None)

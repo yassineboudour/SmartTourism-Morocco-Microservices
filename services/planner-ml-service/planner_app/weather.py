@@ -17,6 +17,8 @@ WeatherCondition = Literal["clear", "partly_cloudy", "cloudy", "fog", "rain", "s
 OPEN_METEO_ENDPOINT = "https://api.open-meteo.com/v1/forecast"
 DEFAULT_TIMEOUT_SECONDS = 2.5
 CACHE_TTL_SECONDS = 30 * 60
+MAX_RESPONSE_BYTES = 1024 * 1024
+MAX_CACHE_ENTRIES = 256
 
 INDOOR_CATEGORIES = frozenset({"Musée", "Galerie d'art", "Monument historique"})
 OUTDOOR_EXPOSED_CATEGORIES = frozenset(
@@ -40,14 +42,33 @@ class DayWeather(BaseModel):
     source: Literal["open-meteo"] = "open-meteo"
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.URLError("HTTP redirects are disabled for weather requests")
+
+
 def weather_api_enabled() -> bool:
-    raw = os.getenv("WEATHER_API_ENABLED", "true").strip().lower()
-    return raw not in {"false", "0", "no", "off"}
+    raw = os.getenv("WEATHER_API_ENABLED")
+    if raw is None or not raw.strip():
+        return not bool(os.getenv("PYTEST_CURRENT_TEST"))
+    return raw.strip().lower() not in {"false", "0", "no", "off"}
 
 
 def clear_weather_cache() -> None:
     with _CACHE_LOCK:
         _CACHE.clear()
+
+
+def _store_cache_entry(key: tuple[float, float, int], value: list[DayWeather]) -> None:
+    now = time.monotonic()
+    with _CACHE_LOCK:
+        expired = [k for k, (expires_at, _) in _CACHE.items() if expires_at <= now]
+        for k in expired:
+            _CACHE.pop(k, None)
+        while len(_CACHE) >= MAX_CACHE_ENTRIES:
+            oldest_key = min(_CACHE, key=lambda k: _CACHE[k][0])
+            _CACHE.pop(oldest_key, None)
+        _CACHE[key] = (now + CACHE_TTL_SECONDS, value)
 
 
 def map_wmo_code(code: int) -> tuple[WeatherCondition, str]:
@@ -98,14 +119,17 @@ def _build_url(latitude: float, longitude: float, days: int) -> str:
 
 
 def _fetch_json(url: str, timeout: float = DEFAULT_TIMEOUT_SECONDS) -> dict:
-    # Bypass local Windows/system proxies cleanly using stdlib only.
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    # Bypass local Windows/system proxies and block redirects using stdlib only.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirectHandler())
     request = urllib.request.Request(
         url,
         headers={"Accept": "application/json", "User-Agent": "SmartTourismMorocco-V2/1.2"},
     )
     with opener.open(request, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+        raw = response.read(MAX_RESPONSE_BYTES + 1)
+    if len(raw) > MAX_RESPONSE_BYTES:
+        raise ValueError("Open-Meteo response exceeds maximum allowed size")
+    return json.loads(raw.decode("utf-8"))
 
 
 def parse_daily_forecast(payload: dict, days: int) -> list[DayWeather] | None:
@@ -184,6 +208,5 @@ def fetch_daily_weather(
     if not parsed:
         return None
 
-    with _CACHE_LOCK:
-        _CACHE[cache_key] = (time.monotonic() + CACHE_TTL_SECONDS, parsed)
+    _store_cache_entry(cache_key, parsed)
     return [item.model_copy() for item in parsed]
