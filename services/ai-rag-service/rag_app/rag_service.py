@@ -89,6 +89,24 @@ _RAW_STOPWORDS = (
     "أكادير", "اكادير", "مكناس", "الصويرة", "شفشاون", "ورزازات", "الداخلة",
     "تطوان", "وجدة", "إفران", "الناظور", "القنيطرة", "المحمدية",
 )
+_RAW_CITY_STOPWORDS = (
+    "marrakech", "marrakesh", "rabat", "casablanca", "tanger", "tangier",
+    "agadir", "meknes", "essaouira", "chefchaouen", "ouarzazate", "dakhla",
+    "tetouan", "oujda", "ifrane", "nador", "kenitra", "mohammedia", "jadida",
+    "taroudant", "errachidia", "tiznit", "merzouga", "ceuta", "melilla",
+    "fes", "fez", "مراكش", "الرباط", "الدار", "البيضاء", "طنجة", "أكادير",
+    "اكادير", "مكناس", "الصويرة", "شفشاون", "ورزازات", "الداخلة", "تطوان",
+    "وجدة", "إفران", "الناظور", "القنيطرة", "المحمدية", "فاس",
+)
+_RAW_HONORIFICS_NOT_GENERIC = (
+    "hassan", "mohammed", "mohamed", "ahmed", "moulay", "sidi", "lalla",
+    "حسان", "محمد", "احمد", "مولاي", "سيدي", "للا",
+)
+_FUNCTION_WORDS = frozenset({
+    "de", "du", "des", "le", "la", "les", "un", "une", "et", "au", "aux", "en",
+    "of", "the", "and", "in", "on", "to", "for", "at", "by", "sur", "dans",
+    "pour", "al", "el", "ou", "a", "d", "l", "من", "في", "على", "عن", "الى",
+})
 
 
 def search_key(value: str) -> str:
@@ -98,6 +116,27 @@ def search_key(value: str) -> str:
 
 
 GENERIC_STOPWORDS: frozenset[str] = frozenset(search_key(word) for word in _RAW_STOPWORDS)
+_CITY_TOKENS: frozenset[str] = frozenset(search_key(word) for word in _RAW_CITY_STOPWORDS)
+_HONORIFIC_TOKENS: frozenset[str] = frozenset(search_key(word) for word in _RAW_HONORIFICS_NOT_GENERIC)
+_GENERIC_ALIAS_WORDS: frozenset[str] = (GENERIC_STOPWORDS - _HONORIFIC_TOKENS) | _FUNCTION_WORDS
+
+
+def _is_generic_alias(tokens: set[str], key: str, category_keys: frozenset[str]) -> bool:
+    """Reject literal category labels and stopword-only multi-word aliases (e.g. 'Jardin Public')."""
+    if key in category_keys:
+        return True
+    if not tokens:
+        return True
+    meaningful = [t for t in tokens if t not in _FUNCTION_WORDS and len(t) > 2]
+    if not meaningful:
+        return True
+    if all(t in _GENERIC_ALIAS_WORDS for t in meaningful):
+        # Allow "<Category> de <City>" only if there is also a city token (and caller checks city match),
+        # reject pure category/adjective phrases and city-only aliases like "Agadir أكادير".
+        has_city = any(t in _CITY_TOKENS for t in meaningful)
+        has_non_city = any(t not in _CITY_TOKENS for t in meaningful)
+        return not (has_city and has_non_city)
+    return False
 
 
 def _place_aliases(place: dict) -> list[str]:
@@ -146,6 +185,9 @@ class Search:
         self.distinctive_token_ids: dict[str, set[int]] = {}
         self._place_alias_tokens: dict[int, list[set[str]]] = {}
         self._place_distinctive_tokens: dict[int, set[str]] = {}
+        self._category_keys: frozenset[str] = frozenset(
+            k for p in self.places.values() if isinstance(p.get("category"), str) and (k := search_key(p["category"]))
+        )
 
         token_places: dict[str, set[int]] = {}
         for place in self.places.values():
@@ -158,7 +200,11 @@ class Search:
                 tokens = set(key.split())
                 if tokens:
                     alias_token_sets.append(tokens)
-                if len(key) >= 6 and len(tokens) >= 2:
+                if (
+                    len(key) >= 6
+                    and len(tokens) >= 2
+                    and not _is_generic_alias(tokens, key, self._category_keys)
+                ):
                     self.alias_ids.setdefault(key, set()).add(pid)
                 for token in tokens:
                     if len(token) >= _MIN_DISTINCTIVE_LEN and token not in GENERIC_STOPWORDS:
@@ -238,7 +284,11 @@ class Search:
                 if pid in candidate_ids:
                     continue
                 for words in alias_sets:
-                    if len(words) >= 2 and words <= query_tokens:
+                    if (
+                        len(words) >= 2
+                        and words <= query_tokens
+                        and not _is_generic_alias(words, " ".join(sorted(words)), self._category_keys)
+                    ):
                         candidate_ids.add(pid)
                         break
 
@@ -255,13 +305,24 @@ class Search:
             )
             doc_bonus = _documentary_bonus(row)
 
-            # Check full alias/name match (skip generic single-word stopwords like "Musée" / "Jardin")
+            # Check full alias/name match (skip generic category/stopword-only aliases like "Jardin Public")
             best_full: set[str] = set()
             for words in self._place_alias_tokens.get(pid, ()):
                 if not words or not (words <= query_tokens):
                     continue
                 if len(words) >= 2:
-                    if len(" ".join(words)) >= 6 and len(words) > len(best_full):
+                    alias_key = " ".join(sorted(words))
+                    if (
+                        len(alias_key) >= 6
+                        and len(words) > len(best_full)
+                        and not _is_generic_alias(words, alias_key, self._category_keys)
+                        and not (
+                            # Guard "<Category> de <City>" against cross-city hijacking
+                            query_cities
+                            and all(t in _GENERIC_ALIAS_WORDS for t in words if len(t) > 2)
+                            and search_key(row.get("city") or "") not in query_cities
+                        )
+                    ):
                         best_full = words
                 else:
                     single = next(iter(words))
@@ -349,7 +410,7 @@ class Search:
         )
         if not results:
             rows = [
-                {**row, "passage": row["description"], "score": round(score, 6)}
+                {**row, "passage": row["description"], "score": round(min(1.0, score), 6)}
                 for row, _tier, score in lexical_hits[:limit]
             ]
             return self.attach_review(rows)
@@ -369,11 +430,12 @@ class Search:
         for row, tier, lex_score in lexical_hits:
             pid = row["place_id"]
             lex_info[pid] = (tier, lex_score)
+            capped_lex = round(min(1.0, lex_score), 6)
             if pid not in by_id:
-                by_id[pid] = {**row, "passage": row["description"], "score": round(lex_score, 6)}
+                by_id[pid] = {**row, "passage": row["description"], "score": capped_lex}
             else:
                 fused_score = max(sem_scores.get(pid, 0.0), min(1.0, lex_score))
-                by_id[pid] = {**by_id[pid], "score": round(fused_score, 6)}
+                by_id[pid] = {**by_id[pid], "score": round(min(1.0, fused_score), 6)}
 
         def rank_key(pid: int):
             is_target = 0 if pid == target else 1
@@ -395,7 +457,7 @@ class Search:
             near=near,
         )
         rows = [
-            {**row, "passage": row["description"], "score": round(score, 6)}
+            {**row, "passage": row["description"], "score": round(min(1.0, score), 6)}
             for row, _tier, score in hits
         ]
         return self.attach_review(rows)

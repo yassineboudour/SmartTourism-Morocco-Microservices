@@ -11,6 +11,8 @@ import types
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 RAG_SERVICE_PATH = ROOT / "services" / "ai-rag-service" / "rag_app" / "rag_service.py"
 
 
@@ -184,6 +186,8 @@ def test_landmark_queries_rank_expected_place_first(hybrid_search, real_places, 
     "sites archéologiques au Maroc",
     "What museums are in Marrakech?",
     "ما المتاحف الموجودة في مراكش؟",
+    "Où trouver un jardin public à Marrakech ?",
+    "Point de vue sur la montagne à Chefchaouen",
 ])
 def test_general_thematic_queries_preserve_semantic_order(hybrid_search, real_places, monkeypatch, query):
     semantic_rows = [
@@ -197,6 +201,33 @@ def test_general_thematic_queries_preserve_semantic_order(hybrid_search, real_pl
 
     assert [r["place_id"] for r in results] == [42, 63, 3]
     assert [r["score"] for r in results] == [0.78, 0.71, 0.65]
+
+
+def test_scores_capped_at_one_and_named_honoric_landmarks_preserved(hybrid_search, real_places, monkeypatch):
+    # Multi-word named place with honorific ("Tour Hassan") stays indexed (matches duplicate nodes 1496 & 2503)
+    assert "tour hassan" in hybrid_search.alias_ids
+    assert 2503 in hybrid_search.alias_ids["tour hassan"]
+    assert hybrid_search.named_place("Where is Tour Hassan?") is None  # genuinely ambiguous in catalog
+    assert hybrid_search.named_place("Où se trouve le Palais Bahia ?") == 70
+    assert hybrid_search.named_place("Où trouver un jardin public ?") is None
+    assert "jardin public" not in hybrid_search.alias_ids
+    assert "point de vue" not in hybrid_search.alias_ids
+
+    # All emitted scores in search() and lexical() stay <= 1.0
+    distractor = {**real_places[21], "passage": "Distractor", "score": 0.60}
+    monkeypatch.setattr(rag_service, "SemanticSearch", _build_semantic_stub([distractor]))
+    fused = hybrid_search.search("Parle-moi du Palais Bahia à Marrakech", limit=5)
+    assert fused[0]["place_id"] == 70
+    assert all(0.0 <= r["score"] <= 1.0 for r in fused)
+
+    lex_rows = hybrid_search.lexical("Parle-moi du Palais Bahia à Marrakech", limit=5)
+    assert lex_rows[0]["place_id"] == 70
+    assert all(0.0 <= r["score"] <= 1.0 for r in lex_rows)
+
+    monkeypatch.setattr(rag_service, "SemanticSearch", _build_semantic_stub([]))
+    empty_fallback = hybrid_search.search("Parle-moi du Palais Bahia à Marrakech", limit=5)
+    assert empty_fallback[0]["place_id"] == 70
+    assert all(0.0 <= r["score"] <= 1.0 for r in empty_fallback)
 
 
 def test_filters_strictly_exclude_non_matching_lexical_hits(hybrid_search, real_places, monkeypatch):
