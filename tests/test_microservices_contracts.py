@@ -988,3 +988,53 @@ def test_auth_accounts_lifecycle_and_reuse_revocation_commit():
     assert accounts.profile(tokens2["access_token"])["email"] == "alice@example.com"
     accounts.logout(tokens2["refresh_token"])
     assert sessions[str(refresh_tokens[auth_digest(tokens2["refresh_token"])]["session_id"])]["revoked_at"] is not None
+
+
+def test_intercity_corridor_and_two_city_extraction():
+    from planner_app.trip_planner import TripRequest, generate as generate_trip
+    from rag_app.conversation import extract_trip_state, looks_like_planning
+
+    # 1. Two-city extraction respects text order in FR / EN / AR
+    fr_state = extract_trip_state("Je suis à Casablanca et je veux partir à Rabat pour 2 jours", {})
+    assert fr_state["origin"] == "Casablanca"
+    assert fr_state["destination"] == "Rabat"
+    assert fr_state["days"] == 2
+    assert looks_like_planning("Je suis à Casablanca et je veux partir à Rabat", fr_state, None) is True
+
+    rev_state = extract_trip_state("Je suis à Rabat et je veux partir à Casablanca", {})
+    assert rev_state["origin"] == "Rabat"
+    assert rev_state["destination"] == "Casablanca"
+
+    en_state = extract_trip_state("From Marrakech to Essaouira for 3 days, 2 travelers, 3000 MAD", {})
+    assert en_state["origin"] == "Marrakech"
+    assert en_state["destination"] == "Essaouira"
+
+    ar_state = extract_trip_state("أنا في الدار البيضاء وأريد السفر إلى الرباط", {})
+    assert ar_state["origin"] == "Casablanca"
+    assert ar_state["destination"] == "Rabat"
+
+    # 2. Corridor planning generates monotone en-route stops + destination visits
+    engine = PlannerEngine()
+    req = TripRequest(
+        origin="Casablanca",
+        destination="Rabat",
+        days=2,
+        travelers=2,
+        pace="balanced",
+        mobility="reduced_mobility",
+        budget={"budget": 3000, "travelers": 2, "days": 2, "prefer_free": True, "costs": []},
+    )
+    plan = generate_trip(engine, req)
+    assert plan.route_summary is not None
+    assert plan.route_summary["origin"] == "Casablanca"
+    assert plan.route_summary["destination"] == "Rabat"
+    assert plan.route_summary["en_route_stops"] >= 1
+
+    en_route = [v for v in plan.days[0].visits if v.segment == "en_route"]
+    assert len(en_route) == plan.route_summary["en_route_stops"]
+    assert all(v.city not in {"Casablanca", "Rabat"} for v in en_route)
+    assert all(v.time_slot in {"morning", "midday", "afternoon"} for d in plan.days for v in d.visits)
+    dest_visits = [v for d in plan.days for v in d.visits if v.segment == "destination"]
+    assert len(dest_visits) >= 1
+    assert all(v.city == "Rabat" for v in dest_visits)
+    assert plan.methodology["ordering"] == "angular_day_clustering_tsp_2opt"

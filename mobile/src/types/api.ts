@@ -109,13 +109,21 @@ export interface TripInput {
 }
 export interface TripPlan {
   plan_id: string | null; request: TripInput;
-  days: { day: number; straight_line_distance_km: number; visit_minutes: number; notes: string[];
+  days: { day: number; straight_line_distance_km: number; visit_minutes: number; notes: string[]; theme?: string | null;
     visits: { place_id: number; name: string; category: string; latitude: number; longitude: number;
-      city: string | null; visit_minutes: number; from_previous: null | { distance_km: number; distance_kind: 'straight_line';
+      city: string | null; visit_minutes: number;
+      segment?: 'en_route' | 'destination';
+      time_slot?: 'morning' | 'midday' | 'afternoon' | null;
+      detour_km?: number | null;
+      highlights?: string[];
+      from_previous: null | { distance_km: number; distance_kind: 'straight_line';
         duration_minutes: null; duration_note: string } }[] }[];
   budget: { available_total: number | string; known_total: number | string; payable_total: number | string; remaining_known: number | string;
     status: 'within_known_costs' | 'over_budget' | 'indeterminate'; unknown_categories: string[]; warnings: string[] };
-  alternatives: { place_id: number; name: string; category: string }[]; warnings: string[];
+  alternatives: { place_id: number; name: string; category: string }[];
+  en_route_alternatives?: { place_id: number; name: string; category: string; city?: string | null; detour_km?: number | null }[];
+  route_summary?: { origin: string; destination: string; corridor_distance_km: number; en_route_stops: number; destination_stops: number } | null;
+  warnings: string[];
   methodology: Record<string, unknown>;
 }
 export interface PlannerAnswer { intent: string; answer: string; requires_confirmation: boolean;

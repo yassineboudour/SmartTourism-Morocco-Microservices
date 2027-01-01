@@ -56,6 +56,20 @@ class PlannerEngine:
                     self.city_aliases_map[label] = tuple(dict.fromkeys((*self.city_aliases_map.get(label, ()), *aliases)))
                     self.cities[int(row["place_id"])] = (label, f"OSM:relation/{row['osm_relation_id']}:PostGIS")
 
+        osm_tags_by_id: dict[int, tuple[str | None, dict]] = {}
+        osm_path = root / "rag/data/processed/national_osm_tags.json"
+        if osm_path.exists():
+            osm_data = json.loads(osm_path.read_text(encoding="utf-8"))
+            for row in osm_data.get("places", []):
+                tags = row.get("tags") or {}
+                filtered = {
+                    key: str(tags[key]).strip().lower()
+                    for key in ("fee", "wheelchair", "access", "toilets:wheelchair")
+                    if key in tags and tags[key] is not None
+                }
+                if filtered:
+                    osm_tags_by_id[int(row["place_id"])] = (row.get("external_id"), filtered)
+
         corpus = json.loads((root / "rag/data/processed/national_tourism_corpus_documentary.json").read_text(encoding="utf-8"))
         self.places: dict[int, dict] = {}
         for row in sorted(corpus["places"], key=lambda r: r["place_id"]):
@@ -63,7 +77,15 @@ class PlannerEngine:
             city, src = self.cities.get(pid, (None, None))
             desc = " ".join((row.get("description") or "").split())
             excerpt = desc if len(desc) <= 150 else (desc[:150].rsplit(" ", 1)[0] + "…")
-            self.places[pid] = {**row, "city": city, "city_source": src, "description_excerpt": excerpt or None}
+            osm_ext, osm_tags = osm_tags_by_id.get(pid, (None, {}))
+            matched_tags = osm_tags if (osm_ext and osm_ext == row.get("external_id")) else {}
+            self.places[pid] = {
+                **row,
+                "city": city,
+                "city_source": src,
+                "description_excerpt": excerpt or None,
+                "osm_tags": matched_tags,
+            }
 
         self.pool = ConnectionPool(
             open=False,
@@ -106,6 +128,21 @@ class PlannerEngine:
             if any(target == search_key(alias) for alias in aliases):
                 return label
         raise InvalidCriteria("City filter has no confirmed mapping")
+
+    def city_center(self, city_name: str | None) -> tuple[float, float] | None:
+        if not city_name:
+            return None
+        try:
+            label = self.city_label(city_name)
+        except InvalidCriteria:
+            return None
+        rows = [p for p in self.places.values() if label and p.get("city") == label]
+        if not rows:
+            return None
+        return (
+            median(float(p["latitude"]) for p in rows),
+            median(float(p["longitude"]) for p in rows),
+        )
 
     def check_categories(self, categories):
         if set(categories) - set(self.ml.recommender.categories):

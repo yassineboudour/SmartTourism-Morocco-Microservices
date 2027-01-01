@@ -1,0 +1,12 @@
+node_modules/
+output/*.mp4
+output/*.webm
+output/*.mov
+audio/*.mp3
+audio/*.wav
+audio/*.srt
+audio/*.ass
+audio/*.json
+.cache/
+.hyperframes/
+*.tmp

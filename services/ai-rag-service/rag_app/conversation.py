@@ -5,11 +5,47 @@ from typing import Annotated, Any, Literal
 import httpx
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
-from rag.src.tourism_intent import cities_in
+from rag.src.tourism_intent import CITIES as INTENT_CITIES, cities_in
+from rag.src.tourism_rag import normalized
 from shared.config import reject_nul
 from shared.http_hardening import DependencyUnavailable
 
 Language = Literal["fr", "en", "ar"]
+
+
+def _fold_route(value: str) -> str:
+    import unicodedata
+    folded = "".join(c for c in unicodedata.normalize("NFKD", value) if not unicodedata.combining(c))
+    folded = folded.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي").replace("ة", "ه")
+    return normalized(folded)
+
+
+def _ordered_cities_in(message: str) -> list[str]:
+    """Return cities found in message sorted by first appearance in text."""
+    found = cities_in(message)
+    if len(found) <= 1:
+        return found
+    haystack = f" {_fold_route(message)} "
+    positioned: list[tuple[int, str]] = []
+    for city in found:
+        aliases = INTENT_CITIES.get(city, (city,))
+        best = len(haystack) + 1
+        for alias in aliases:
+            needle = f" {_fold_route(alias)} "
+            if needle.strip():
+                idx = haystack.find(needle)
+                if idx != -1 and idx < best:
+                    best = idx
+        positioned.append((best, city))
+    positioned.sort(key=lambda item: item[0])
+    return [city for _, city in positioned]
+
+
+ROUTE_CUE_PATTERN = re.compile(
+    r"\b(?:partir|aller|voyager|trajet|route|itin[ée]raire|vers|jusqu['’]?[àa]|depuis|en route|entre|from|to|travel|go|drive|head)\b"
+    r"|من|إلى|الى|سفر|رحلة|طريق|مسار",
+    re.IGNORECASE,
+)
 
 INTERESTS = {
     "Monument historique": ("monument", "historique", "history", "heritage", "تراث", "تاريخ"),
@@ -90,11 +126,18 @@ def parse_mad_number(value: str) -> float:
 
 
 def extract_trip_state(message: str, previous: dict[str, Any]) -> dict[str, Any]:
-    state = {k: v for k, v in previous.items() if k in {"destination", "days", "travelers", "budget", "interests", "pace"}}
+    state = {
+        k: v
+        for k, v in previous.items()
+        if k in {"origin", "destination", "days", "travelers", "budget", "interests", "pace", "mobility", "prefer_free"}
+    }
     folded = message.translate(ARABIC_DIGITS).casefold()
-    cities = cities_in(message)
-    if len(cities) == 1:
-        state["destination"] = cities[0]
+    ordered_cities = _ordered_cities_in(message)
+    if len(ordered_cities) == 1:
+        state["destination"] = ordered_cities[0]
+    elif len(ordered_cities) >= 2:
+        state["origin"] = ordered_cities[0]
+        state["destination"] = ordered_cities[1]
     grouped_number = r"(?:\d[\d .\u00a0\u202f,]*\d|\d)"
     for key, pattern in {
         "days": rf"\b({COUNT_PATTERN})\s*(?:jours?|days?|أيام|يوم)\b",
@@ -122,11 +165,17 @@ def extract_trip_state(message: str, previous: dict[str, Any]) -> dict[str, Any]
         state["pace"] = "slow"
     elif any(word in folded for word in ("actif", "intense", "active", "نشيط")):
         state["pace"] = "active"
+    if any(word in folded for word in ("fauteuil", "pmr", "mobilité réduite", "mobilite reduite", "wheelchair", "reduced mobility", "إعاقة")):
+        state["mobility"] = "reduced_mobility"
+    if any(word in folded for word in ("gratuit", "sans frais", "free", "مجاني", "بالمجان")):
+        state["prefer_free"] = True
     return state
 
 
 def looks_like_planning(message: str, state: dict[str, Any], draft: dict[str, Any] | None) -> bool:
     folded = message.translate(ARABIC_DIGITS).casefold()
+    ordered_cities = _ordered_cities_in(message)
+    intercity_route = len(ordered_cities) >= 2 and bool(ROUTE_CUE_PATTERN.search(message))
     signals = sum(
         bool(re.search(pattern, folded, re.IGNORECASE))
         for pattern in (
@@ -140,6 +189,7 @@ def looks_like_planning(message: str, state: dict[str, Any], draft: dict[str, An
         intent == "budget"
         and not draft
         and not signals
+        and not intercity_route
         and re.search(r"\b(billet|billets|ticket|tickets|entr[ée]e|tarif|admission)\b|تذكرة|دخول", folded, re.IGNORECASE)
     ):
         return False
@@ -148,7 +198,7 @@ def looks_like_planning(message: str, state: dict[str, Any], draft: dict[str, An
         and not draft
         and re.search(rf"\b{COUNT_PATTERN}\s*(personnes?|voyageurs?|people|travell?ers?|أشخاص|شخص)\b", folded, re.IGNORECASE)
     )
-    return bool(signals >= 2 or continuation or intent in {"create_trip", "modify_trip", "replace_visit", "replan", "budget", "proximity"})
+    return bool(intercity_route or signals >= 2 or continuation or intent in {"create_trip", "modify_trip", "replace_visit", "replan", "budget", "proximity"})
 
 
 def _build_draft_payload(state: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
@@ -166,23 +216,32 @@ def _build_draft_payload(state: dict[str, Any]) -> tuple[dict[str, Any] | None, 
     pace = state.get("pace", "balanced")
     if pace not in {"slow", "balanced", "active"}:
         return None, ["pace"]
+    mobility = state.get("mobility", "standard")
+    if mobility not in {"standard", "reduced_mobility"}:
+        mobility = "standard"
+    prefer_free = bool(state.get("prefer_free", False))
     interests = [item for item in state.get("interests", []) if isinstance(item, str)] if isinstance(state.get("interests"), list) else []
-    return {
+    draft_dict: dict[str, Any] = {
         "destination": state["destination"],
         "days": days,
         "travelers": travelers,
         "interests": interests,
         "pace": pace,
+        "mobility": mobility,
         "budget": {
             "budget": state["budget"],
             "travelers": travelers,
             "days": days,
+            "prefer_free": prefer_free,
             "costs": [
                 {"category": cat, "pricing": "unknown"}
                 for cat in ("accommodation", "intercity_transport", "local_transport", "food", "activities")
             ],
         },
-    }, []
+    }
+    if state.get("origin"):
+        draft_dict["origin"] = state["origin"]
+    return draft_dict, []
 
 
 class PlannerClient:
@@ -210,27 +269,38 @@ def route_planner_http(planner_client: PlannerClient, payload: ConversationInput
     if payload.draft:
         draft_budget = payload.draft.get("budget") or {}
         seed = {
+            "origin": payload.draft.get("origin"),
             "destination": payload.draft.get("destination"),
             "days": payload.draft.get("days"),
             "travelers": payload.draft.get("travelers"),
             "budget": float(draft_budget["budget"]) if "budget" in draft_budget else None,
             "interests": payload.draft.get("interests", []),
             "pace": payload.draft.get("pace", "balanced"),
+            "mobility": payload.draft.get("mobility", "standard"),
+            "prefer_free": bool(draft_budget.get("prefer_free", False)),
             **seed,
         }
+        if seed.get("origin") is None:
+            seed.pop("origin", None)
     state = extract_trip_state(payload.message, seed)
     if not looks_like_planning(payload.message, state, payload.draft):
         return None
     draft_payload, missing = _build_draft_payload(state)
     if missing:
         labels = {
+            "origin": "la ville de départ",
             "destination": "la destination",
             "days": "la durée",
             "travelers": "le nombre de voyageurs",
             "budget": "le budget en MAD",
             "pace": "le rythme (slow, balanced ou active)",
         }
-        answer = "Pour créer le voyage, précisez " + ", ".join(labels.get(key, key) for key in missing) + "."
+        prefix = (
+            f"Trajet {state['origin']} → {state['destination']} détecté ! Pour générer l'itinéraire complet avec haltes en route, précisez "
+            if state.get("origin") and state.get("destination")
+            else "Pour créer le voyage, précisez "
+        )
+        answer = prefix + ", ".join(labels.get(key, key) for key in missing) + "."
         return ConversationResponse(
             kind="planner",
             planner={"intent": "create_trip", "answer": answer, "requires_confirmation": False, "missing_fields": missing, "plan": None, "tools_used": [], "memory": state},

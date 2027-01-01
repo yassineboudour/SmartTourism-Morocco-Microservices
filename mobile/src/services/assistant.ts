@@ -14,6 +14,7 @@ export function parseAssistant(value: unknown): AssistantResponse {
 }
 
 export const questionSuggestions = [
+  'Je suis à Casablanca et je veux partir à Rabat',
   'Que visiter à Marrakech ?', 'Quels monuments découvrir à Rabat ?', 'Je cherche des musées à Fès.',
   'What can I visit in Casablanca?', 'ماذا يمكنني زيارة في مراكش؟',
 ];

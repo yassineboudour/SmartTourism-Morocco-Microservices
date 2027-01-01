@@ -4,6 +4,7 @@ import { Link, Redirect } from 'expo-router';
 import { Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSession } from '../src/services/SessionProvider';
 import { Feedback } from '../src/ui/Feedback';
+import { FadeSlideIn } from '../src/ui/Motion';
 import { Heading, Screen } from '../src/ui/Screen';
 import { useColors, themed } from '../src/ui/theme';
 
@@ -25,17 +26,22 @@ export default function Welcome() {
     guest();
   }
   return <Screen>
-    <LanguageMenu />
-    <View style={styles.mark}><Ionicons name="compass-outline" color={colors.brandMarkIcon} size={36} /></View>
-    <Heading eyebrow={t('guide')} title="SmartTourism Morocco"
-      subtitle={t('intro')} />
-    {state.status === 'offline' ? <Feedback message={t('offline')} retry={() => void restore()} /> : Platform.OS !== 'web' ? <>
-      <Link href="/login" asChild><Pressable accessibilityRole="link" style={styles.primary}><Text style={styles.label}>{t('login')}</Text></Pressable></Link>
-      <Link href="/register" asChild><Pressable accessibilityRole="link" style={styles.secondary}><Text style={styles.text}>{t('newAccount')}</Text></Pressable></Link>
-    </> : null}
-    <Pressable accessibilityRole="button" style={styles.secondary} onPress={() => void enterGuest()}>
-      <Text style={styles.text}>{t('guestContinue')}</Text>
-    </Pressable>
+    <FadeSlideIn delay={0} distance={10}><LanguageMenu /></FadeSlideIn>
+    <FadeSlideIn delay={70} distance={18}>
+      <View style={styles.mark}><Ionicons name="compass-outline" color={colors.brandMarkIcon} size={36} /></View>
+    </FadeSlideIn>
+    <FadeSlideIn delay={140} distance={18}>
+      <Heading eyebrow={t('guide')} title="SmartTourism Morocco" subtitle={t('intro')} />
+    </FadeSlideIn>
+    <FadeSlideIn delay={220} distance={18} style={{ gap: 12 }}>
+      {state.status === 'offline' ? <Feedback message={t('offline')} retry={() => void restore()} /> : Platform.OS !== 'web' ? <>
+        <Link href="/login" asChild><Pressable accessibilityRole="link" style={styles.primary}><Text style={styles.label}>{t('login')}</Text></Pressable></Link>
+        <Link href="/register" asChild><Pressable accessibilityRole="link" style={styles.secondary}><Text style={styles.text}>{t('newAccount')}</Text></Pressable></Link>
+      </> : null}
+      <Pressable accessibilityRole="button" style={styles.secondary} onPress={() => void enterGuest()}>
+        <Text style={styles.text}>{t('guestContinue')}</Text>
+      </Pressable>
+    </FadeSlideIn>
   </Screen>;
 }
 

@@ -352,6 +352,23 @@ const messages = {
   feedbackSent: ['Merci pour votre retour.','Thanks for your feedback.','شكرًا على تقييمك.'],
   feedbackError: ['Retour impossible à enregistrer.','Could not save feedback.','تعذر حفظ التقييم.'],
   clearEntry: ['Supprimer','Delete','حذف'],
+  originCity: ['Ville de départ (optionnel)','Departure city (optional)','مدينة الانطلاق (اختياري)'],
+  noOrigin: ['Aucune ville de départ','No departure city','دون مدينة انطلاق'],
+  destinationCity: ['Destination finale','Final destination','الوجهة النهائية'],
+  swapCities: ['Inverser départ et destination','Swap origin and destination','تبديل الانطلاق والوجهة'],
+  enRouteBadge: ['En route','En route','في الطريق'],
+  detourLabel: ['Détour','Detour','انحراف'],
+  morningSlot: ['Matin','Morning','صباحًا'],
+  middaySlot: ['Midi','Midday','منتصف النهار'],
+  afternoonSlot: ['Après-midi','Afternoon','بعد الظهر'],
+  reducedMobility: ['Mobilité réduite','Reduced mobility','وصول ميسّر'],
+  preferFreeLabel: ['Privilégier gratuit','Prefer free','تفضيل المجاني'],
+  accessibleTag: ['Accessible PMR','Accessible','مهيأ لذوي الاحتياجات'],
+  freeTag: ['Gratuit','Free entry','مجاني'],
+  trustedTag: ['Source vérifiée','Verified source','مصدر موثق'],
+  enRouteAlternatives: ['Autres haltes possibles en chemin','Other stops along the way','توقفات أخرى في الطريق'],
+  routeStopsLabel: ['haltes en route','stops en route','توقفات في الطريق'],
+  chatExampleRoute: ['Je suis à Casablanca et je veux partir à Rabat','I am in Casablanca and want to go to Rabat','أنا في الدار البيضاء وأريد السفر إلى الرباط'],
 };
 const frenchKeys = new Map(Object.entries(messages).map(([key, labels]) => [labels[0], key]));
 

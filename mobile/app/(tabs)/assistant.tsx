@@ -9,6 +9,7 @@ import { questionSuggestions } from '../../src/services/assistant';
 import { appendStable, assistantError } from '../../src/services/assistantConversation';
 import { activeTrip, setActiveTrip } from '../../src/services/tripSession';
 import type { AssistantConversation } from '../../src/types/api';
+import { FadeSlideIn, TypingDots } from '../../src/ui/Motion';
 import { editorial, useColors, themed } from '../../src/ui/theme';
 
 type Message = { id: string; role: 'user'; text: string } |
@@ -88,7 +89,7 @@ export default function AssistantScreen() {
           style={styles.suggestion} onPress={() => void send(question)}><Text style={styles.suggestionText}>{question}</Text></Pressable>)}</View>
         <Link href="/travel" asChild><Pressable accessibilityRole="link" style={styles.linkAction}><Text style={styles.travel}>{t('directories')}</Text></Pressable></Link>
         <Link href="/trip" asChild><Pressable accessibilityRole="link" style={styles.linkAction}><Text style={styles.travel}>{t('planLink')}</Text></Pressable></Link>
-      </View>} ListFooterComponent={<>{loading ? <Text accessibilityLiveRegion="polite" style={styles.loading}>{t('looking')}</Text> : null}
+      </View>} ListFooterComponent={<>{loading ? <FadeSlideIn distance={8} style={styles.typingWrap}><TypingDots /><Text accessibilityLiveRegion="polite" style={styles.loading}>{t('looking')}</Text></FadeSlideIn> : null}
         {error ? <View style={styles.error}><Text style={styles.errorText}>{t(error)}</Text><Pressable accessibilityRole="button" style={styles.linkAction} disabled={loading} onPress={() => void send(failed.current ?? lastUserText(messages), false)}>
           <Text style={styles.retry}>{t('retry')}</Text></Pressable></View> : null}</>} />
     <View style={styles.composer}><TextInput accessibilityLabel={t('chatQuestion')} value={text} onChangeText={setText}
@@ -116,10 +117,10 @@ function Bubble({ item, confirm, onFeedback, sentVerdict }: {
 }) {
   const styles = useStyles();
   const { t, lang, isRtl } = useLocale();
-  if (item.role === 'user') return <View style={styles.user}><Text style={StyleSheet.flatten([styles.userText, (isRtl || isArabic(item.text)) && styles.rtl])}>{item.text}</Text></View>;
+  if (item.role === 'user') return <FadeSlideIn distance={12} duration={240} style={styles.user}><Text style={StyleSheet.flatten([styles.userText, (isRtl || isArabic(item.text)) && styles.rtl])}>{item.text}</Text></FadeSlideIn>;
   const response = item.data, data = response.rag, planner = response.planner;
   const rtl = data?.language === 'ar' || (!data && (isRtl || isArabic(planner?.answer ?? '')));
-  return <View style={styles.assistant}><Text style={StyleSheet.flatten([styles.answer, rtl && styles.rtl])}>{data?.answer ?? planner?.answer}</Text>
+  return <FadeSlideIn distance={14} duration={280} style={styles.assistant}><Text style={StyleSheet.flatten([styles.answer, rtl && styles.rtl])}>{data?.answer ?? planner?.answer}</Text>
     {data && data.generation_mode !== 'llm' ? <Text style={styles.mode}>{data.generation_mode === 'extractive' ? t('extractiveReply') : t('replyLimited')}</Text> : null}
     {[...new Map((data?.citations ?? []).map(citation => [citation.place_id, citation])).values()].map(citation =>
       <Link key={citation.place_id} href={{ pathname: '/places/[id]', params: { id: String(citation.place_id) } }} asChild>
@@ -140,7 +141,7 @@ function Bubble({ item, confirm, onFeedback, sentVerdict }: {
         <Pressable accessibilityRole="button" style={styles.feedbackBtn} onPress={() => onFeedback('inaccurate')}><Text style={styles.meta}>👎 {t('feedbackInaccurate')}</Text></Pressable>
       </>}
     </View> : null}
-  </View>;
+  </FadeSlideIn>;
 }
 const useStyles = themed(colors => StyleSheet.create({ root: { flex: 1, backgroundColor: colors.canvas }, flex: { flex: 1 }, header: { flexDirection: 'row', alignItems: 'center',
   paddingHorizontal: 18, paddingVertical: 10, borderBottomWidth: 1, borderColor: colors.line }, eyebrow: { color: colors.copper, fontSize: 10, fontWeight: '800', letterSpacing: 1.6 },
@@ -153,7 +154,8 @@ const useStyles = themed(colors => StyleSheet.create({ root: { flex: 1, backgrou
   answer: { color: colors.ink, lineHeight: 24, fontSize: 16 }, rtl: { textAlign: 'right', writingDirection: 'rtl' }, mode: { color: colors.copper, fontSize: 12, fontWeight: '700' },
   source: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 11, borderRadius: 11, backgroundColor: colors.pale }, sourceText: { color: colors.green, fontWeight: '800' },
   feedbackRow: { flexDirection: 'row', gap: 10, paddingTop: 4 }, feedbackBtn: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 11, borderWidth: 1, borderColor: colors.line },
-  meta: { color: colors.muted, fontSize: 12 }, warning: { color: colors.copper, fontSize: 12, lineHeight: 18 }, loading: { color: colors.muted, padding: 12 },
+  meta: { color: colors.muted, fontSize: 12 }, warning: { color: colors.copper, fontSize: 12, lineHeight: 18 }, loading: { color: colors.muted, paddingVertical: 6 },
+  typingWrap: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 14, paddingVertical: 6, borderRadius: 16, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line },
   error: { padding: 13, gap: 8, borderRadius: 15, backgroundColor: colors.warningBg }, errorText: { color: colors.ink }, retry: { color: colors.green, fontWeight: '800' },
   composer: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, padding: 10, borderTopWidth: 1, borderColor: colors.line, backgroundColor: colors.white },
   input: { flex: 1, maxHeight: 110, minHeight: 44, padding: 11, borderRadius: 14, backgroundColor: colors.canvas, color: colors.ink }, send: { minHeight: 44, justifyContent: 'center',

@@ -71,6 +71,8 @@ def converse(engine, payload: PlannerMessage) -> PlannerAnswer:
                 "pace": payload.draft.pace,
             }
         )
+        if payload.draft.origin:
+            memory["origin"] = payload.draft.origin
     if intent == "create_trip":
         if not payload.draft:
             return PlannerAnswer(
@@ -80,9 +82,17 @@ def converse(engine, payload: PlannerMessage) -> PlannerAnswer:
                 memory=memory,
             )
         plan = generate(engine, payload.draft)
+        if plan.route_summary:
+            stops = plan.route_summary.get("en_route_stops", 0)
+            msg = (
+                f"Voici votre trajet {plan.route_summary['origin']} → {plan.route_summary['destination']} "
+                f"avec {stops} halte{'s' if stops > 1 else ''} en route et les visites à destination."
+            )
+        else:
+            msg = "Voici une proposition calculée et optimisée à partir de vos critères."
         return PlannerAnswer(
             intent=intent,
-            answer="Voici une proposition calculée à partir de vos critères.",
+            answer=msg,
             plan=plan,
             tools_used=["recommendation_engine", "itinerary_builder", "budget_engine"],
             memory=memory,
@@ -103,9 +113,14 @@ def converse(engine, payload: PlannerMessage) -> PlannerAnswer:
                 memory=memory,
             )
         plan = generate(engine, payload.draft)
+        suffix = (
+            f" ({plan.route_summary['origin']} → {plan.route_summary['destination']})"
+            if plan.route_summary
+            else ""
+        )
         return PlannerAnswer(
             intent=intent,
-            answer="Voyage recalculé après confirmation.",
+            answer=f"Voyage recalculé après confirmation{suffix}.",
             plan=plan,
             tools_used=["itinerary_builder", "budget_engine"],
             memory=memory,

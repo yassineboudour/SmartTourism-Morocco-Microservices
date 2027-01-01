@@ -25,8 +25,14 @@ function Navigation() {
   return (
     <View style={{flex:1, direction:lang === 'ar' ? 'rtl' : 'ltr'}}>
       <StatusBar barStyle={colors.isDark ? 'light-content' : 'dark-content'} />
-      <Stack screenOptions={{ headerStyle: { backgroundColor: colors.canvas }, headerTintColor: colors.green,
-        headerShadowVisible: false, contentStyle: { backgroundColor: colors.canvas } }}>
+      <Stack screenOptions={{
+        headerStyle: { backgroundColor: colors.canvas },
+        headerTintColor: colors.green,
+        headerShadowVisible: false,
+        contentStyle: { backgroundColor: colors.canvas },
+        animation: 'fade_from_bottom',
+        animationDuration: 260,
+      }}>
         <Stack.Protected guard={entered}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="places/[id]" options={{ title: t('place') }} />

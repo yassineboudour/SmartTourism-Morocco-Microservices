@@ -30,7 +30,7 @@ export default function Home() {
     {state.status === 'loading' ? <Feedback /> : null}
     {state.status === 'error' ? <Feedback message={t('placesDown')} retry={refresh} /> : null}
     {state.status === 'loaded' && !state.data.length ? <Feedback message={t('noPlaces')} /> : null}
-    {state.status === 'loaded' ? state.data.map(place => <TouristPlaceCard key={place.place_id} place={place} />) : null}
+    {state.status === 'loaded' ? state.data.map((place, index) => <TouristPlaceCard key={place.place_id} place={place} index={index} />) : null}
     <SectionTitle>{t('quick')}</SectionTitle>
     <QuickActions />
     <Link href="/favorites" asChild><Pressable accessibilityRole="link" style={styles.favorites}><Text style={styles.link}>{t('saved')}</Text></Pressable></Link>

@@ -1,0 +1,15 @@
+{
+  "name": "smarttourism-demo-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Composition vidéo HyperFrames + GSAP (1920x1080) pour la soutenance SmartTourism Morocco V2",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "doctor": "npx --yes hyperframes doctor",
+    "lint": "npx --yes hyperframes lint ./index.html",
+    "preview": "npx --yes hyperframes preview",
+    "render": "npx --yes hyperframes render . --fps 24 --quality standard --low-memory-mode -o ./output/smarttourism_v2_silent.mp4"
+  }
+}

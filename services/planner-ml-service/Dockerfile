@@ -18,6 +18,7 @@ COPY shared ./shared
 COPY services/planner-ml-service/planner_app ./planner_app
 COPY ml/data/processed/places_ml.csv ./ml/data/processed/places_ml.csv
 COPY rag/data/processed/national_tourism_corpus_documentary.json ./rag/data/processed/national_tourism_corpus_documentary.json
+COPY rag/data/processed/national_osm_tags.json ./rag/data/processed/national_osm_tags.json
 COPY data/processed/morocco_commune_assignments.csv ./data/processed/morocco_commune_assignments.csv
 
 RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin smarttourism
