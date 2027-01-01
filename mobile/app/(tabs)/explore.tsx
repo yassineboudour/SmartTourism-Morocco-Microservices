@@ -10,6 +10,7 @@ import { useCatalogue } from '../../src/services/useCatalogue';
 import { useRequest } from '../../src/services/useRequest';
 import { ExplorerSearch, FilterRow, PlaceCard } from '../../src/ui/CatalogueCards';
 import { Feedback } from '../../src/ui/Feedback';
+import { ScalePressable } from '../../src/ui/Motion';
 import { Heading } from '../../src/ui/Screen';
 import { themed } from '../../src/ui/theme';
 
@@ -51,12 +52,12 @@ function Catalogue({ initial }: { initial: { q: string; category: string; city: 
         setText(''); setQuery('');
       } }} /> : null}
     {filters.state.status === 'error' ? <Feedback message={t('filtersDown')} retry={filters.retry} /> : null}
-    {text || category || city ? <Pressable accessibilityRole="button" style={styles.action} onPress={reset}>
+    {text || category || city ? <Pressable accessibilityRole="button" hitSlop={6} style={styles.action} onPress={reset}>
       <Text style={styles.label}>{t('reset')}</Text>
     </Pressable> : null}
-    {list.busy !== 'initial' && !list.error ? <Text accessibilityLiveRegion="polite" style={styles.label}>
+    {list.busy !== 'initial' && !list.error ? <View style={styles.countPill}><Text accessibilityLiveRegion="polite" style={styles.countText}>
       {list.total.toLocaleString(lang)} {t('units')} · {list.items.length.toLocaleString(lang)} {t('visited')}
-    </Text> : null}
+    </Text></View> : null}
   </View>;
 
   return <SafeAreaView style={[styles.root, { direction: isRtl ? 'rtl' : 'ltr' }]} edges={['top', 'left', 'right']}>
@@ -70,9 +71,9 @@ function Catalogue({ initial }: { initial: { q: string; category: string; city: 
           retry={list.error === 'more' ? list.more : refresh} /> : null}
         {list.busy === 'more' ? <Feedback /> : null}
         {list.hasMore && !list.busy && !list.error ?
-          <Pressable accessibilityRole="button" style={styles.more} onPress={list.more}>
+          <ScalePressable accessibilityRole="button" style={styles.more} onPress={list.more}>
             <Text style={styles.label}>{t('loadMore')}</Text>
-          </Pressable> : null}
+          </ScalePressable> : null}
       </View>} />
   </SafeAreaView>;
 }
@@ -81,9 +82,11 @@ const useStyles = themed(colors => StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.canvas },
   list: { padding: 20, width: '100%', maxWidth: 640, alignSelf: 'center' },
   header: { gap: 14, marginBottom: 14 },
-  footer: { paddingTop: 14, paddingBottom: 12 },
+  footer: { paddingTop: 16, paddingBottom: 14 },
   gap: { height: 10 },
-  action: { minHeight: 44, alignSelf: 'flex-start', justifyContent: 'center' },
-  more: { minHeight: 48, borderRadius: 16, backgroundColor: colors.pale, alignItems: 'center', justifyContent: 'center' },
-  label: { color: colors.green, fontWeight: '700' },
+  action: { minHeight: 44, alignSelf: 'flex-start', justifyContent: 'center', paddingHorizontal: 12, borderRadius: 12, backgroundColor: colors.pale },
+  countPill: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, backgroundColor: colors.pale },
+  countText: { color: colors.green, fontWeight: '700', fontSize: 12 },
+  more: { minHeight: 50, borderRadius: 16, backgroundColor: colors.pale, borderWidth: 1, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
+  label: { color: colors.green, fontWeight: '800' },
 }));

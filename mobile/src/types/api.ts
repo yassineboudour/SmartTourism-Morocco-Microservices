@@ -107,22 +107,66 @@ export interface TripInput {
   budget: { budget: number; scope: 'total' | 'per_person'; currency: 'MAD'; travelers: number; days: number;
     comfort: 'economy' | 'standard' | 'comfortable'; prefer_free: boolean; costs: PlannerCost[] };
 }
+export type WeatherCondition = 'clear' | 'partly_cloudy' | 'cloudy' | 'fog' | 'rain' | 'storm' | 'snow';
+
+export interface DayWeather {
+  date: string;
+  condition: WeatherCondition;
+  label_fr: string;
+  temp_min_c: number;
+  temp_max_c: number;
+  precipitation_probability_pct?: number | null;
+  advisory?: string | null;
+  source: 'open-meteo';
+}
+
+export interface TravelLeg {
+  distance_km: number;
+  distance_kind: 'straight_line' | 'road';
+  duration_minutes?: number | null;
+  duration_note: string;
+}
+
+export interface DayPlan {
+  day: number;
+  straight_line_distance_km: number;
+  visit_minutes: number;
+  notes: string[];
+  theme?: string | null;
+  weather?: DayWeather | null;
+  visits: {
+    place_id: number;
+    name: string;
+    category: string;
+    latitude: number;
+    longitude: number;
+    city: string | null;
+    visit_minutes: number;
+    segment?: 'en_route' | 'destination';
+    time_slot?: 'morning' | 'midday' | 'afternoon' | null;
+    detour_km?: number | null;
+    highlights?: string[];
+    from_previous: null | TravelLeg;
+  }[];
+}
+
 export interface TripPlan {
-  plan_id: string | null; request: TripInput;
-  days: { day: number; straight_line_distance_km: number; visit_minutes: number; notes: string[]; theme?: string | null;
-    visits: { place_id: number; name: string; category: string; latitude: number; longitude: number;
-      city: string | null; visit_minutes: number;
-      segment?: 'en_route' | 'destination';
-      time_slot?: 'morning' | 'midday' | 'afternoon' | null;
-      detour_km?: number | null;
-      highlights?: string[];
-      from_previous: null | { distance_km: number; distance_kind: 'straight_line';
-        duration_minutes: null; duration_note: string } }[] }[];
-  budget: { available_total: number | string; known_total: number | string; payable_total: number | string; remaining_known: number | string;
-    status: 'within_known_costs' | 'over_budget' | 'indeterminate'; unknown_categories: string[]; warnings: string[] };
+  plan_id: string | null;
+  request: TripInput;
+  days: DayPlan[];
+  budget: {
+    available_total: number | string;
+    known_total: number | string;
+    payable_total: number | string;
+    remaining_known: number | string;
+    status: 'within_known_costs' | 'over_budget' | 'indeterminate';
+    unknown_categories: string[];
+    warnings: string[];
+  };
   alternatives: { place_id: number; name: string; category: string }[];
   en_route_alternatives?: { place_id: number; name: string; category: string; city?: string | null; detour_km?: number | null }[];
   route_summary?: { origin: string; destination: string; corridor_distance_km: number; en_route_stops: number; destination_stops: number } | null;
+  route_geometry?: [number, number][] | null;
   warnings: string[];
   methodology: Record<string, unknown>;
 }

@@ -1,4 +1,5 @@
 import { useLocale } from '../../src/ui/Locale';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Text, StyleSheet, Pressable } from 'react-native';
 import { Link } from 'expo-router';
 import { api, loadDiscovery } from '../../src/services/api';
@@ -9,11 +10,12 @@ import { Feedback } from '../../src/ui/Feedback';
 import { Screen } from '../../src/ui/Screen';
 import { CategoryCards, HeroSection, HomeHeader, QuickActions, SearchBar,
   SectionTitle, TouristPlaceCard } from '../../src/ui/HomeCards';
-import { themed } from '../../src/ui/theme';
+import { useColors, themed } from '../../src/ui/theme';
 
 export default function Home() {
+  const colors = useColors();
   const styles = useStyles();
-  const { t } = useLocale();
+  const { t, isRtl } = useLocale();
   const { state: session } = useSession();
   const discovery = useRequest(loadDiscovery);
   const health = useRequest(api.health);
@@ -33,7 +35,13 @@ export default function Home() {
     {state.status === 'loaded' ? state.data.map((place, index) => <TouristPlaceCard key={place.place_id} place={place} index={index} />) : null}
     <SectionTitle>{t('quick')}</SectionTitle>
     <QuickActions />
-    <Link href="/favorites" asChild><Pressable accessibilityRole="link" style={styles.favorites}><Text style={styles.link}>{t('saved')}</Text></Pressable></Link>
+    <Link href="/favorites" asChild>
+      <Pressable accessibilityRole="link" style={styles.favorites}>
+        <Ionicons name="bookmark-outline" size={18} color={colors.green} />
+        <Text style={styles.link}>{t('saved')}</Text>
+        <Ionicons name={isRtl ? 'chevron-back' : 'chevron-forward'} size={16} color={colors.green} />
+      </Pressable>
+    </Link>
     {health.state.status === 'error' && state.status !== 'error' ?
       <Feedback message={t('serviceDown')} retry={refresh} /> : null}
     {health.state.status === 'loaded' && healthSummary(health.state.data) !== 'healthy' ?
@@ -43,6 +51,8 @@ export default function Home() {
   </Screen>;
 }
 
-const useStyles = themed(colors => StyleSheet.create({ note: { color: colors.muted, fontSize: 14, lineHeight: 21 },
-  favorites: { minHeight: 44, justifyContent: 'center', padding: 12, borderRadius: 12, backgroundColor: colors.pale },
-  link: { color: colors.green, fontWeight: '800' } }));
+const useStyles = themed(colors => StyleSheet.create({
+  note: { color: colors.muted, fontSize: 13, lineHeight: 20 },
+  favorites: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 16, borderRadius: 16, backgroundColor: colors.pale, borderWidth: 1, borderColor: colors.line },
+  link: { flex: 1, color: colors.green, fontWeight: '800', fontSize: 15 },
+}));
