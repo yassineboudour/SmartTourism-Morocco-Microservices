@@ -15,6 +15,22 @@ from shared.config import reject_nul
 from shared.http_hardening import InvalidCriteria
 
 from .budget import BudgetInput, BudgetResult, calculate
+from .routing import (
+    OSRM_DURATION_NOTE,
+    STRAIGHT_LINE_DURATION_NOTE,
+    fetch_route,
+    merge_route_geometries,
+)
+from .weather import (
+    HEAT_ADVISORY,
+    INDOOR_CATEGORIES,
+    OUTDOOR_EXPOSED_CATEGORIES,
+    RAIN_ADVISORY,
+    DayWeather,
+    fetch_daily_weather,
+    is_rainy,
+    is_very_hot,
+)
 
 Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100), AfterValidator(reject_nul)]
 
@@ -100,9 +116,9 @@ class TripRequest(BaseModel):
 
 class TravelLeg(BaseModel):
     distance_km: float
-    distance_kind: Literal["straight_line"] = "straight_line"
-    duration_minutes: None = None
-    duration_note: str = "Durée non calculée : aucun moteur d’itinéraire routier n’est connecté."
+    distance_kind: Literal["straight_line", "road"] = "straight_line"
+    duration_minutes: int | None = None
+    duration_note: str = STRAIGHT_LINE_DURATION_NOTE
 
 
 class PlannedVisit(BaseModel):
@@ -128,6 +144,7 @@ class DayPlan(BaseModel):
     visit_minutes: int
     notes: list[str]
     theme: str | None = None
+    weather: DayWeather | None = None
 
 
 class TripPlan(BaseModel):
@@ -140,6 +157,7 @@ class TripPlan(BaseModel):
     methodology: dict
     en_route_alternatives: list[dict] = Field(default_factory=list)
     route_summary: dict | None = None
+    route_geometry: list[list[float]] | None = None
 
 
 def haversine(a: dict, b: dict) -> float:
@@ -425,6 +443,33 @@ def _day_theme(visits: list[PlannedVisit], origin_label: str | None, dest_label:
     return f"{dest_label} · Découverte variée"
 
 
+def _prioritize_outdoor_morning(raw_visits: list[dict]) -> list[dict]:
+    """On very hot days, move outdoor-exposed destination stops into earlier slots."""
+    en_route_rows = [r for r in raw_visits if r.get("segment") == "en_route"]
+    dest_rows = [r for r in raw_visits if r.get("segment") != "en_route"]
+    if len(dest_rows) <= 1:
+        return list(raw_visits)
+    outdoor = [r for r in dest_rows if r.get("category") in OUTDOOR_EXPOSED_CATEGORIES]
+    other = [r for r in dest_rows if r.get("category") not in OUTDOOR_EXPOSED_CATEGORIES]
+    if not outdoor or not other:
+        return list(raw_visits)
+    return en_route_rows + outdoor + other
+
+
+def _apply_weather_advisory(day_weather: DayWeather | None) -> tuple[DayWeather | None, list[str]]:
+    if day_weather is None:
+        return None, []
+    advisories: list[str] = []
+    if is_rainy(day_weather):
+        advisories.append(RAIN_ADVISORY)
+    if is_very_hot(day_weather):
+        advisories.append(HEAT_ADVISORY)
+    if not advisories:
+        return day_weather, []
+    combined = " ".join(advisories)
+    return day_weather.model_copy(update={"advisory": combined}), advisories
+
+
 def _build_day(
     day_number: int,
     raw_visits: list[dict],
@@ -432,15 +477,33 @@ def _build_day(
     request: TripRequest,
     origin_label: str | None,
     dest_label: str,
-) -> DayPlan:
+    day_weather: DayWeather | None = None,
+) -> tuple[DayPlan, int, list[list[float]] | None, bool]:
+    ordered_rows = _prioritize_outdoor_morning(raw_visits) if is_very_hot(day_weather) else list(raw_visits)
+    annotated_weather, weather_notes = _apply_weather_advisory(day_weather)
+
+    route = fetch_route(ordered_rows, transport=request.transport) if len(ordered_rows) >= 2 else None
+    used_osrm = route is not None and len(route.legs) == len(ordered_rows) - 1
+
     visits: list[PlannedVisit] = []
-    distance = 0.0
-    for position, row in enumerate(raw_visits):
+    straight_distance = 0.0
+    road_travel_minutes = 0
+    for position, row in enumerate(ordered_rows):
         leg = None
         if position:
-            value = haversine(raw_visits[position - 1], row)
-            distance += value
-            leg = TravelLeg(distance_km=round(value, 2))
+            hv_value = haversine(ordered_rows[position - 1], row)
+            straight_distance += hv_value
+            if used_osrm and route is not None:
+                leg_km, leg_min = route.legs[position - 1]
+                road_travel_minutes += leg_min
+                leg = TravelLeg(
+                    distance_km=leg_km,
+                    distance_kind="road",
+                    duration_minutes=leg_min,
+                    duration_note=OSRM_DURATION_NOTE,
+                )
+            else:
+                leg = TravelLeg(distance_km=round(hv_value, 2))
         segment: Literal["en_route", "destination"] = row.get("segment", "destination")
         detour_val = row.get("detour_km") if segment == "en_route" else None
         visits.append(
@@ -466,19 +529,22 @@ def _build_day(
         en_route_cities = list(dict.fromkeys(v.city for v in visits if v.segment == "en_route" and v.city))
         if en_route_cities:
             notes.append(f"Haltes recommandées entre {origin_label} et {dest_label} : {', '.join(en_route_cities)}.")
+    notes.extend(weather_notes)
     if request.mobility == "reduced_mobility":
         notes.append("Accessibilité priorisée selon les tags OSM; à confirmer directement auprès de chaque lieu.")
     if request.budget.prefer_free:
         notes.append("Lieux gratuits (OSM fee=no) priorisés lorsqu’ils sont renseignés.")
 
-    return DayPlan(
+    day_plan = DayPlan(
         day=day_number,
         visits=visits,
-        straight_line_distance_km=round(distance, 2),
+        straight_line_distance_km=round(straight_distance, 2),
         visit_minutes=sum(v.visit_minutes for v in visits),
         notes=notes,
         theme=_day_theme(visits, origin_label, dest_label),
+        weather=annotated_weather,
     )
+    return day_plan, road_travel_minutes, (route.geometry if used_osrm and route is not None else None), used_osrm
 
 
 def generate(engine, request: TripRequest) -> TripPlan:
@@ -528,7 +594,16 @@ def generate(engine, request: TripRequest) -> TripPlan:
         if place and place.get("city") == dest_label:
             selected.append({**place, "place_id": pid, "segment": "destination"})
 
-    # Re-rank recommendation candidates gently using OSM mobility/free-entry preferences
+    # Fetch optional daily destination weather forecast once per generate()
+    dest_center = engine.city_center(dest_label)
+    forecast: list[DayWeather] | None = (
+        fetch_daily_weather(dest_center[0], dest_center[1], min(request.days, 10))
+        if dest_center is not None
+        else None
+    )
+    has_rainy_day = bool(forecast and any(is_rainy(w) for w in forecast))
+
+    # Re-rank recommendation candidates gently using OSM mobility/free-entry and weather preferences
     ranked_dest: list[dict] = []
     for row in result["items"]:
         pid = row["place_id"]
@@ -538,7 +613,8 @@ def generate(engine, request: TripRequest) -> TripPlan:
         merged = {**full_place, **row, "osm_tags": full_place.get("osm_tags", {}), "segment": "destination"}
         if not _is_valid_stop(merged, min_name_len=2):
             continue
-        ranked_dest.append((float(row.get("score", 0.0)) + _preference_bonus(merged, request) * 0.25, merged))
+        indoor_bonus = 0.35 if (has_rainy_day and merged.get("category") in INDOOR_CATEGORIES) else 0.0
+        ranked_dest.append((float(row.get("score", 0.0)) + _preference_bonus(merged, request) * 0.25 + indoor_bonus, merged))
     ranked_dest.sort(key=lambda pair: (-pair[0], pair[1]["place_id"]))
 
     for _, row in ranked_dest:
@@ -590,10 +666,44 @@ def generate(engine, request: TripRequest) -> TripPlan:
             if ordered_cl:
                 prev_anchor = ordered_cl[-1]
 
-    days = [
-        _build_day(index + 1, bucket, request.pace, request, origin_label, dest_label)
-        for index, bucket in enumerate(day_buckets)
-    ]
+    days: list[DayPlan] = []
+    day_geometries: list[list[list[float]] | None] = []
+    osrm_days_used = 0
+    multi_stop_days = 0
+    weather_attached = False
+    for index, bucket in enumerate(day_buckets):
+        day_weather = forecast[index] if (forecast and index < len(forecast)) else None
+        if day_weather is not None:
+            weather_attached = True
+        day_plan, road_minutes, day_geom, used_osrm = _build_day(
+            index + 1,
+            bucket,
+            request.pace,
+            request,
+            origin_label,
+            dest_label,
+            day_weather=day_weather,
+        )
+        days.append(day_plan)
+        day_geometries.append(day_geom)
+        if len(bucket) >= 2:
+            multi_stop_days += 1
+        if used_osrm:
+            osrm_days_used += 1
+            total_day_minutes = day_plan.visit_minutes + road_minutes
+            if total_day_minutes > request.available_hours_per_day * 60:
+                warnings.append(
+                    f"Jour {day_plan.day} : visites ({day_plan.visit_minutes} min) et trajets routiers OSRM "
+                    f"({road_minutes} min) dépassent les {request.available_hours_per_day} h déclarées."
+                )
+
+    any_osrm_used = osrm_days_used > 0
+    if any_osrm_used:
+        if multi_stop_days > 0 and osrm_days_used == multi_stop_days:
+            warnings[0] = "Distances et durées routières estimées via OSRM (hors trafic temps réel)."
+        else:
+            warnings[0] = "Distances routières estimées via OSRM lorsque disponibles; les autres tronçons restent à vol d’oiseau."
+    route_geometry = merge_route_geometries(day_geometries) if any_osrm_used else None
 
     if per_day < base_per_day:
         warnings.append("Le nombre de visites par jour a été adapté au temps disponible déclaré.")
@@ -626,14 +736,16 @@ def generate(engine, request: TripRequest) -> TripPlan:
             for r in en_route_alts
         ],
         route_summary=route_summary,
+        route_geometry=route_geometry,
         warnings=warnings,
         methodology={
             "selection": "hybrid_ml_recommender_v1_2_osm_preferences",
             "ordering": "angular_day_clustering_tsp_2opt",
             "corridor_routing": "monotone_projection_deduplicated" if en_route_chosen else None,
-            "distance": "haversine_straight_line",
+            "distance": "osrm_road_routing" if any_osrm_used else "haversine_straight_line",
             "duration_policy": "category_and_pace_estimate",
-            "routing_engine": None,
+            "routing_engine": "osrm" if any_osrm_used else None,
+            "weather_source": "open_meteo" if weather_attached else None,
             "price_policy": "verified/user/indicative/unknown",
         },
     )

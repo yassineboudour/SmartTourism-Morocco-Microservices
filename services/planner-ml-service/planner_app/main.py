@@ -18,6 +18,7 @@ from .budget import BudgetInput, BudgetResult, calculate, scenario
 from .feedback_routes import build_feedback_router
 from .planner_conversation import PlannerAnswer, PlannerMessage, converse
 from .recommender_adapter import PlannerEngine
+from .routing import OSRM_DURATION_NOTE, fetch_route, merge_route_geometries
 from .trip_planner import PlannedVisit, RecommendationInput, TravelLeg, TripPlan, TripRequest, generate, haversine
 
 
@@ -209,13 +210,43 @@ def create_app(
             raise HTTPException(422, "Reorder must contain exactly the day's places")
         visits = {visit.place_id: visit for visit in day.visits}
         day.visits = [visits[pid] for pid in payload.place_ids]
-        distance = 0.0
+        ordered_points = [visit.model_dump() for visit in day.visits]
+        route = fetch_route(ordered_points, transport=plan.request.transport) if len(ordered_points) >= 2 else None
+        used_osrm = route is not None and len(route.legs) == len(ordered_points) - 1
+        straight_distance = 0.0
         for index, visit in enumerate(day.visits):
             visit.from_previous = None
             if index:
-                value = haversine(day.visits[index - 1].model_dump(), visit.model_dump())
-                visit.from_previous, distance = TravelLeg(distance_km=round(value, 2)), distance + value
-        day.straight_line_distance_km = round(distance, 2)
+                hv_value = haversine(ordered_points[index - 1], ordered_points[index])
+                straight_distance += hv_value
+                if used_osrm and route is not None:
+                    leg_km, leg_min = route.legs[index - 1]
+                    visit.from_previous = TravelLeg(
+                        distance_km=leg_km,
+                        distance_kind="road",
+                        duration_minutes=leg_min,
+                        duration_note=OSRM_DURATION_NOTE,
+                    )
+                else:
+                    visit.from_previous = TravelLeg(distance_km=round(hv_value, 2))
+        day.straight_line_distance_km = round(straight_distance, 2)
+        if used_osrm and route is not None:
+            if len(plan.days) == 1:
+                plan.route_geometry = route.geometry
+            else:
+                segments: list[list[list[float]] | None] = []
+                for other_day in plan.days:
+                    if other_day.day == day.day:
+                        segments.append(route.geometry)
+                    elif len(other_day.visits) >= 2:
+                        other_route = fetch_route(
+                            [v.model_dump() for v in other_day.visits],
+                            transport=plan.request.transport,
+                        )
+                        segments.append(other_route.geometry if other_route is not None else None)
+                plan.route_geometry = merge_route_geometries(segments)
+            plan.methodology["distance"] = "osrm_road_routing"
+            plan.methodology["routing_engine"] = "osrm"
         return _store(request, plan_id, user, plan)
 
     @router.post("/trips/{plan_id}/replace-visit", response_model=TripPlan)

@@ -14,6 +14,8 @@ from psycopg_pool import ConnectionPool
 from ml.src.service import RecommendationRequest, RecommendationService
 from shared.http_hardening import InvalidCriteria
 
+from .feedback_ranker import get_feedback_adjustments
+
 ROOT = next(
     (p for p in Path(__file__).resolve().parents if (p / "data" / "processed").is_dir()),
     Path(__file__).resolve().parents[1],
@@ -173,26 +175,47 @@ class PlannerEngine:
         )["recommendations"]
         if city:
             ranked = [row for row in ranked if self.cities.get(row["id"], (None,))[0] == city]
+        adjustments = get_feedback_adjustments(self.pool)
+        adjusted_scores: dict[int, tuple[float, float]] = {}
+        any_feedback_applied = False
+        if adjustments:
+            for row in ranked:
+                adj = float(adjustments.get(row["id"], 0.0))
+                if adj != 0.0:
+                    any_feedback_applied = True
+                raw_score = float(row["ranking_score"])
+                adjusted_scores[row["id"]] = (round(raw_score + adj, 6), adj)
+            if any_feedback_applied:
+                ranked = sorted(
+                    ranked,
+                    key=lambda r: (-adjusted_scores[r["id"]][0], r["id"]),
+                )
         items = []
         for rank, row in enumerate(ranked[: payload.limit], 1):
             city_data = self.cities.get(row["id"], (None, None))
             catalogue = self.places.get(row["id"], {})
-            items.append(
-                {
-                    **row,
-                    "place_id": row["id"],
-                    "rank": rank,
-                    "score": row["ranking_score"],
-                    "city": city_data[0],
-                    "city_source": city_data[1],
-                    "description_excerpt": catalogue.get("description_excerpt"),
-                    "explanation": (
-                        f"Catégorie du catalogue : {row['category']}. "
-                        f"Distance à vol d’oiseau depuis la référence : {row['distance_km']:.2f} km. "
-                        + ("Documentation de référence disponible." if row.get("documentary_score") else "")
-                    ),
-                }
-            )
+            score, feedback_adj = adjusted_scores.get(row["id"], (row["ranking_score"], 0.0))
+            explanation_parts = [
+                f"Catégorie du catalogue : {row['category']}.",
+                f"Distance à vol d’oiseau depuis la référence : {row['distance_km']:.2f} km.",
+            ]
+            if row.get("documentary_score"):
+                explanation_parts.append("Documentation de référence disponible.")
+            if feedback_adj != 0.0:
+                explanation_parts.append(f"Ajustement retours utilisateurs : {feedback_adj:+.3f}.")
+            item = {
+                **row,
+                "place_id": row["id"],
+                "rank": rank,
+                "score": score,
+                "city": city_data[0],
+                "city_source": city_data[1],
+                "description_excerpt": catalogue.get("description_excerpt"),
+                "explanation": " ".join(explanation_parts),
+            }
+            if feedback_adj != 0.0:
+                item["feedback_adjustment"] = feedback_adj
+            items.append(item)
         limitations = ["city_limited_to_confirmed_catalogue_records"] if city else []
         if len(items) < payload.limit:
             limitations.append("fewer_matches_than_requested")
